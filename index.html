@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>致刘雅雯 · 一封不太正经的情书</title>
+<style>
+/* ============ 基础 ============ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --pink:#ff5f9e; --rose:#ff8fb1; --violet:#a06bff; --gold:#ffd18c;
+  --ink:#0a0510; --paper:#fff6fa;
+  --glow:0 0 40px rgba(255,95,158,.45);
+}
+html,body{height:100%}
+body{
+  background:var(--ink); color:var(--paper);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+  overflow-x:hidden; cursor:none;
+}
+::selection{background:var(--pink);color:#fff}
+a{color:inherit}
+
+/* 滚动条 */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#140a1c}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--pink),var(--violet));border-radius:8px}
+
+/* ============ 极光背景 ============ */
+#aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen;animation:float 18s ease-in-out infinite}
+.b1{width:52vw;height:52vw;background:#ff2d78;top:-12%;left:-10%}
+.b2{width:46vw;height:46vw;background:#7b3dff;bottom:-14%;right:-8%;animation-delay:-6s}
+.b3{width:38vw;height:38vw;background:#ff9d5c;top:38%;left:52%;animation-delay:-11s}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(6vw,-5vh) scale(1.12)}
+  66%{transform:translate(-5vw,6vh) scale(.92)}
+}
+#hearts{position:fixed;inset:0;z-index:1;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ============ 自定义光标 ============ */
+#cur{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--pink);
+  box-shadow:0 0 18px 6px rgba(255,95,158,.6);z-index:9999;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .3s}
+#curRing{position:fixed;width:42px;height:42px;border:1.5px solid rgba(255,255,255,.5);border-radius:50%;
+  z-index:9998;pointer-events:none;transform:translate(-50%,-50%);transition:transform .18s ease-out,border-color .3s,width .2s,height .2s}
+body.hot #cur{background:#ff2d55;box-shadow:0 0 26px 10px rgba(255,45,85,.7)}
+
+/* ============ 入场门 ============ */
+#gate{position:fixed;inset:0;z-index:500;background:radial-gradient(ellipse at center,#1b0d22 0%,#05020a 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:24px;
+  transition:opacity .9s ease,visibility .9s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate h1{font-size:clamp(26px,6vw,54px);letter-spacing:.06em;font-weight:800;
+  background:linear-gradient(100deg,#fff,var(--rose),var(--gold),#fff);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+#gate p{opacity:.6;font-size:14px;letter-spacing:.32em}
+.gbtn{position:relative;padding:16px 44px;border:1px solid rgba(255,143,177,.5);border-radius:999px;
+  background:rgba(255,95,158,.08);backdrop-filter:blur(8px);font-size:16px;letter-spacing:.14em;color:#fff;
+  cursor:none;overflow:hidden;transition:.35s}
+.gbtn:hover{background:rgba(255,95,158,.28);box-shadow:var(--glow);transform:translateY(-3px)}
+.gbtn span{position:relative;z-index:2}
+.gsub{font-size:12px;opacity:.35;letter-spacing:.2em}
+
+/* ============ 通用区块 ============ */
+main{position:relative;z-index:3}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:110px 22px;position:relative}
+.reveal{opacity:0;transform:translateY(46px) scale(.98);filter:blur(6px);
+  transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.reveal.in{opacity:1;transform:none;filter:none}
+.tag{font-size:12px;letter-spacing:.42em;color:var(--rose);opacity:.85;margin-bottom:20px;text-transform:uppercase}
+.h2{font-size:clamp(24px,4.4vw,40px);font-weight:800;letter-spacing:.04em;margin-bottom:16px;text-align:center}
+.sub{opacity:.62;font-size:15px;line-height:2;text-align:center;max-width:640px}
+
+/* ============ HERO ============ */
+#hero{min-height:100vh}
+.hi{font-size:clamp(13px,2.4vw,17px);letter-spacing:.5em;opacity:.55;margin-bottom:26px}
+.name{font-size:clamp(52px,15vw,170px);font-weight:900;line-height:.95;letter-spacing:.02em;
+  background:linear-gradient(105deg,#fff 0%,var(--rose) 28%,var(--violet) 52%,var(--gold) 74%,#fff 100%);
+  background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 8s linear infinite;text-align:center;
+  filter:drop-shadow(0 10px 44px rgba(255,95,158,.35))}
+.name span{display:inline-block;animation:bob 3.6s ease-in-out infinite}
+.name span:nth-child(2){animation-delay:.15s}
+.name span:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.heroline{margin-top:34px;font-size:clamp(15px,2.6vw,21px);opacity:.8;letter-spacing:.1em;min-height:1.6em}
+.cursorbar{display:inline-block;width:2px;height:1.05em;background:var(--pink);vertical-align:-.16em;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scrolldown{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.35em;opacity:.4}
+.scrolldown::after{content:"";display:block;width:1px;height:44px;margin:12px auto 0;
+  background:linear-gradient(var(--pink),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}
+  51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ 计时器 ============ */
+.timer{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.unit{min-width:104px;padding:20px 14px;border-radius:20px;text-align:center;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.unit b{display:block;font-size:clamp(26px,5vw,40px);font-weight:800;
+  background:linear-gradient(180deg,#fff,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums}
+.unit i{font-style:normal;font-size:11px;letter-spacing:.28em;opacity:.5}
+.dateset{margin-top:26px;font-size:12px;opacity:.45;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dateset input{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;
+  padding:7px 12px;border-radius:10px;font-family:inherit;cursor:none;color-scheme:dark}
+
+/* ============ 情话卡组 ============ */
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:1000px;width:100%;margin-top:38px}
+.card{position:relative;height:190px;perspective:1200px;cursor:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;padding:24px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;
+  border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
+.front{background:linear-gradient(150deg,rgba(255,95,158,.16),rgba(160,107,255,.12))}
+.front .q{font-size:40px;opacity:.85}
+.front .t{margin-top:12px;font-size:13px;letter-spacing:.24em;opacity:.6}
+.back{transform:rotateY(180deg);background:linear-gradient(150deg,rgba(255,45,120,.28),rgba(90,30,140,.32));
+  font-size:16px;line-height:1.9;letter-spacing:.03em;box-shadow:var(--glow)}
+
+/* ============ 刮刮卡 ============ */
+.scratch-wrap{position:relative;width:min(560px,92vw);height:230px;margin-top:36px;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.scratch-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:30px;font-size:clamp(16px,3.4vw,23px);line-height:1.9;font-weight:700;
+  background:linear-gradient(140deg,#ff2d78,#a06bff 60%,#ffb36b);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+#scratch{position:absolute;inset:0;cursor:none;touch-action:none}
+.hint{margin-top:14px;font-size:12px;letter-spacing:.26em;opacity:.42}
+
+/* ============ 危险模式 ============ */
+.switchbar{display:flex;align-items:center;gap:16px;margin-top:26px;padding:12px 22px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.switch{position:relative;width:60px;height:32px;border-radius:999px;background:rgba(255,255,255,.14);
+  transition:.4s;cursor:none;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+  background:#fff;transition:.4s cubic-bezier(.5,1.6,.4,1)}
+.switch.on{background:linear-gradient(90deg,#ff2d55,#ff8a3d);box-shadow:0 0 26px rgba(255,45,85,.6)}
+.switch.on::after{left:31px}
+.switchbar span{font-size:13px;letter-spacing:.18em;opacity:.75}
+.hotbox{margin-top:34px;max-width:760px;width:100%;display:grid;gap:14px}
+.line{padding:20px 24px;border-radius:18px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);font-size:16px;line-height:1.9;
+  opacity:0;transform:translateX(-24px);transition:.6s}
+.line.show{opacity:1;transform:none}
+.line b{color:var(--rose)}
+body.hot .line{border-color:rgba(255,45,85,.35);background:rgba(255,45,85,.09)}
+body.hot .b1{background:#ff0a4a}
+
+/* ============ 抽签 ============ */
+.slot{margin-top:34px;width:min(620px,94vw);min-height:150px;border-radius:24px;
+  background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;
+  font-size:clamp(16px,3vw,22px);line-height:1.9;letter-spacing:.03em;transition:.4s}
+.slot.rolling{filter:blur(3px);opacity:.6;transform:scale(.98)}
+.btn{margin-top:24px;padding:15px 40px;border-radius:999px;border:1px solid rgba(255,143,177,.55);
+  background:rgba(255,95,158,.12);color:#fff;font-size:15px;letter-spacing:.16em;font-family:inherit;
+  cursor:none;transition:.3s}
+.btn:hover{background:rgba(255,95,158,.32);box-shadow:var(--glow);transform:translateY(-2px)}
+
+/* ============ 终章 ============ */
+#final{gap:8px}
+.bigheart{font-size:clamp(70px,16vw,150px);animation:beat 1.15s ease-in-out infinite;
+  filter:drop-shadow(0 0 46px rgba(255,45,120,.65))}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.13)}}
+.vow{max-width:660px;text-align:center;font-size:clamp(15px,2.6vw,19px);line-height:2.3;opacity:.85;margin-top:24px}
+.sign{margin-top:44px;font-size:13px;letter-spacing:.34em;opacity:.42}
+.yes{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.no{position:relative;transition:transform .25s cubic-bezier(.5,1.6,.4,1)}
+.toast{position:fixed;left:50%;bottom:44px;transform:translate(-50%,30px);z-index:900;
+  padding:14px 28px;border-radius:999px;background:rgba(20,8,26,.92);border:1px solid rgba(255,143,177,.4);
+  backdrop-filter:blur(12px);font-size:14px;letter-spacing:.08em;opacity:0;transition:.5s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{padding:52px 20px 70px;text-align:center;font-size:11px;letter-spacing:.3em;opacity:.25;position:relative;z-index:3}
+@media (max-width:640px){
+  body{cursor:auto} #cur,#curRing{display:none}
+  .card{height:170px}
+}
+</style>
+</head>
+<body>
+
+<div id="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<canvas id="hearts"></canvas>
+<div class="grain"></div>
+<div id="cur"></div><div id="curRing"></div>
+
+<!-- ===== 入场门 ===== -->
+<div id="gate">
+  <p class="gsub">A PRIVATE LETTER · 仅一人可读</p>
+  <h1>刘雅雯，这页有点烫<br>你确定要点开吗？</h1>
+  <button class="gbtn" id="enter"><span>有什么不敢的 →</span></button>
+  <p>建议戴上耳机 · 关掉外放 · 别让室友看见</p>
+</div>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hi">FOR THE ONE &amp; ONLY</div>
+  <div class="name"><span>刘</span><span>雅</span><span>雯</span></div>
+  <div class="heroline"><span id="typed"></span><span class="cursorbar"></span></div>
+  <div class="scrolldown">往下滑</div>
+</section>
+
+<!-- ===== 计时 ===== -->
+<section>
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+    <div class="tag">since the day one</div>
+    <h2 class="h2">我们已经一起相爱了</h2>
+    <p class="sub">这是我这辈子花得最值的一笔时间。<br>而且我还想继续挥霍，直到破产为止。</p>
+    <div class="timer">
+      <div class="unit"><b id="d">0</b><i>DAYS</i></div>
+      <div class="unit"><b id="h">0</b><i>HOURS</i></div>
+      <div class="unit"><b id="m">0</b><i>MINS</i></div>
+      <div class="unit"><b id="s">0</b><i>SECS</i></div>
+      <div class="unit"><b id="k">0</b><i>KISSES*</i></div>
+    </div>
+    <div class="dateset">
+      在一起的日子：<input type="date" id="startDate" />
+      <span>* 按每天保底 3 个亲亲估算，欠的请尽快补上</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 情话卡 ===== -->
+<section>
+  <div class="reveal" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <div class="tag">tap to reveal</div>
+    <h2 class="h2">六张卡，翻开看看</h2>
+    <p class="sub">别一次全翻完，留两张晚上再看。</p>
+    <div class="deck" id="deck"></div>
+  </div>
+</section>
+
+<!-- ===== 刮刮卡 ===== -->
+<section>
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+    <div class="tag">scratch me</div>
+    <h2 class="h2">刮开这张，别脸红</h2>
+    <p class="sub">用手指（或鼠标）用力一点，我喜欢用力一点。</p>
+    <div class="scratch-wrap">
+      <div class="scratch-msg" id="smsg">今晚不用穿睡衣了——<br>穿我那件白衬衫，<br>扣子最多扣两颗。</div>
+      <canvas id="scratch"></canvas>
+    </div>
+    <div class="hint">刮开 55% 自动揭晓</div>
+  </div>
+</section>
+
+<!-- ===== 危险模式 ===== -->
+<section>
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center;width:100%">
+    <div class="tag">warning · 18+</div>
+    <h2 class="h2">要不要，把火调大一点？</h2>
+    <p class="sub">左边是我在朋友面前说的。<br>右边是我只对你说的。</p>
+    <div class="switchbar"><div class="switch" id="sw"></div><span id="swtxt">目前：正人君子模式</span></div>
+    <div class="hotbox" id="hotbox"></div>
+  </div>
+</section>
+
+<!-- ===== 抽签 ===== -->
+<section>
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+    <div class="tag">tonight's plan</div>
+    <h2 class="h2">今晚玩什么，交给天意</h2>
+    <p class="sub">抽到什么做什么，不许赖账。<br>（赖账的惩罚由我现场决定）</p>
+    <div class="slot" id="slot">点下面那个按钮，把命运交出来。</div>
+    <button class="btn" id="roll">抽 一 签</button>
+  </div>
+</section>
+
+<!-- ===== 终章 ===== -->
+<section id="final">
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+    <div class="bigheart">❤️</div>
+    <h2 class="h2" style="margin-top:24px">刘雅雯，正式点说一句</h2>
+    <p class="vow">
+      我们认识很久了，久到我已经忘了没有你的日子是怎么过的。<br>
+      你在我旁边打哈欠的样子、生气时故意不看我的样子、<br>
+      洗完澡头发还滴水就来抢我被子的样子——<br>
+      我全都要，一样都不许少。<br><br>
+      所以，别的花样我不玩了，直接说：<br>
+      <b style="color:var(--rose)">往后余生，白天归你管，晚上归我抱。</b>
+    </p>
+    <div class="yes">
+      <button class="btn" id="yes">我 愿 意 ❤️</button>
+      <button class="btn no" id="no">让我想想…</button>
+    </div>
+  </div>
+  <div class="sign">— 你的，那个总想抱你的人</div>
+</section>
+
+</main>
+
+<footer>MADE WITH ❤️ &amp; 一点点坏心思 · FOR 刘雅雯</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 光标 ================= */
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.addEventListener('mouseover',e=>{
+  const t=e.target.closest('button,.card,.switch,input,.scratch-wrap');
+  ring.style.width=t?'62px':'42px';ring.style.height=t?'62px':'42px';
+  ring.style.borderColor=t?'rgba(255,95,158,.9)':'rgba(255,255,255,.5)';
+});
+
+/* ================= 爱心粒子 ================= */
+const cv=document.getElementById('hearts'),ctx=cv.getContext('2d');
+let W,H,parts=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+size();addEventListener('resize',size);
+function mk(x,y,boost){
+  return{x:x??Math.random()*W,y:y??H+30,
+    s:(Math.random()*10+7)*(boost?1.5:1),
+    vy:-(Math.random()*.7+.28)*(boost?2.4:1),
+    vx:(Math.random()-.5)*(boost?3.4:.55),
+    a:Math.random()*.55+.22, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.05,
+    hue:Math.random()*60+320, life:1};
+}
+for(let i=0;i<44;i++){const p=mk();p.y=Math.random()*H;parts.push(p);}
+function heart(c,x,y,s,rot,col,al){
+  c.save();c.translate(x,y);c.rotate(rot);c.scale(s/16,s/16);c.globalAlpha=al;
+  c.beginPath();c.moveTo(0,4);
+  c.bezierCurveTo(0,-2,-9,-3,-9,-9);c.bezierCurveTo(-9,-15,-3,-16,0,-11);
+  c.bezierCurveTo(3,-16,9,-15,9,-9);c.bezierCurveTo(9,-3,0,-2,0,4);
+  c.closePath();c.fillStyle=col;c.shadowBlur=18;c.shadowColor=col;c.fill();c.restore();
+}
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  parts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.vy*=.999;
+    if(p.burst){p.life-=.012;p.vy+=.035;}
+    heart(ctx,p.x,p.y,p.s,p.r,`hsl(${p.hue} 95% 68%)`,p.a*Math.max(p.life,0));
+  });
+  parts=parts.filter(p=>p.y>-60&&p.life>0);
+  while(parts.filter(p=>!p.burst).length<44)parts.push(mk());
+  requestAnimationFrame(tick);
+}
+tick();
+function burst(x,y,n=40){for(let i=0;i<n;i++){const p=mk(x,y,true);p.burst=true;p.vy=(Math.random()-.75)*7;p.a=.9;parts.push(p);}}
+
+/* ================= 入场 ================= */
+document.getElementById('enter').addEventListener('click',e=>{
+  burst(e.clientX,e.clientY,60);
+  document.getElementById('gate').classList.add('gone');
+  document.body.style.overflow='auto';
+  setTimeout(()=>startType(),700);
+});
+document.body.style.overflow='hidden';
+
+/* ================= 打字机 ================= */
+const lines=[
+  "在我这儿，你排第一，第二名空着。",
+  "别对我笑，我一看就走神，走神就想亲你。",
+  "今天也想你，想得有点不太正经。",
+  "我承认，我对你有非分之想，且不打算改。"
+];
+let li=0,ci=0,del=false;
+function startType(){
+  const el=document.getElementById('typed');
+  (function t(){
+    const s=lines[li];
+    el.textContent=del?s.slice(0,--ci):s.slice(0,++ci);
+    let d=del?38:78;
+    if(!del&&ci===s.length){d=2100;del=true;}
+    else if(del&&ci===0){del=false;li=(li+1)%lines.length;d=320;}
+    setTimeout(t,d);
+  })();
+}
+
+/* ================= 滚动揭示 ================= */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* ================= 计时器 ================= */
+const dateInput=document.getElementById('startDate');
+const saved=localStorage.getItem('lyw_start')||'2021-05-20';
+dateInput.value=saved;
+dateInput.addEventListener('change',()=>{localStorage.setItem('lyw_start',dateInput.value);toast('时间轴已校准 ❤️');});
+function pad(n){return String(n).padStart(2,'0')}
+setInterval(()=>{
+  const st=new Date(dateInput.value+'T00:00:00');
+  let ms=Date.now()-st.getTime(); if(isNaN(ms)||ms<0)ms=0;
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  document.getElementById('d').textContent=d;
+  document.getElementById('h').textContent=pad(h);
+  document.getElementById('m').textContent=pad(m);
+  document.getElementById('s').textContent=pad(s);
+  document.getElementById('k').textContent=(d*3).toLocaleString();
+},250);
+
+/* ================= 情话卡 ================= */
+const cards=[
+  {q:"🌙",t:"深夜版",m:"你睡了吗？<br>没睡的话，把被子分我一半，<br>人也分我一半。"},
+  {q:"👀",t:"实话版",m:"我今天盯着你看了很久。<br>不是走神，<br>是在挑先亲哪儿。"},
+  {q:"🔥",t:"危险版",m:"你穿那件裙子的时候，<br>我脑子里想的全是<br>怎么把它脱下来叠好。"},
+  {q:"🍷",t:"微醺版",m:"我酒量不好。<br>但只要是你倒的，<br>我连清醒都愿意戒。"},
+  {q:"🫦",t:"不讲理版",m:"我数三声，<br>你要么闭眼，要么闭嘴——<br>反正你的嘴，我等下要用。"},
+  {q:"💍",t:"认真版",m:"玩笑归玩笑。<br>如果哪天你想安定下来，<br>我随时在，且只在这儿。"}
+];
+const deck=document.getElementById('deck');
+cards.forEach(c=>{
+  const el=document.createElement('div');el.className='card';
+  el.innerHTML=`<div class="inner">
+    <div class="face front"><div class="q">${c.q}</div><div class="t">${c.t}</div></div>
+    <div class="face back">${c.m}</div></div>`;
+  el.addEventListener('click',ev=>{el.classList.toggle('flip');if(el.classList.contains('flip'))burst(ev.clientX,ev.clientY,16);});
+  deck.appendChild(el);
+});
+
+/* ================= 刮刮卡 ================= */
+const sc=document.getElementById('scratch'),sx=sc.getContext('2d');
+function initScratch(){
+  const r=sc.parentElement.getBoundingClientRect();
+  sc.width=r.width;sc.height=r.height;
+  const g=sx.createLinearGradient(0,0,r.width,r.height);
+  g.addColorStop(0,'#2a1633');g.addColorStop(.5,'#3d1d3f');g.addColorStop(1,'#1c1026');
+  sx.globalCompositeOperation='source-over';
+  sx.fillStyle=g;sx.fillRect(0,0,r.width,r.height);
+  sx.fillStyle='rgba(255,180,210,.65)';
+  sx.font='600 16px "PingFang SC","Microsoft YaHei",sans-serif';
+  sx.textAlign='center';
+  sx.fillText('用 力 刮 开 我',r.width/2,r.height/2-8);
+  sx.font='400 12px "PingFang SC",sans-serif';
+  sx.fillStyle='rgba(255,255,255,.35)';
+  sx.fillText('（这句话本身就有点问题）',r.width/2,r.height/2+20);
+  sx.globalCompositeOperation='destination-out';
+}
+initScratch();addEventListener('resize',()=>{if(!sc.dataset.done)initScratch()});
+let drawing=false;
+function pos(e){const r=sc.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return[p.clientX-r.left,p.clientY-r.top];}
+function scratchAt(e){
+  const [x,y]=pos(e);
+  sx.beginPath();sx.arc(x,y,26,0,7);sx.fill();
+  if(Math.random()<.25)burst(e.touches?e.touches[0].clientX:e.clientX,e.touches?e.touches[0].clientY:e.clientY,2);
+}
+function check(){
+  const d=sx.getImageData(0,0,sc.width,sc.height).data;let c=0;
+  for(let i=3;i<d.length;i+=40)if(d[i]<40)c++;
+  if(c/(d.length/40)>.55&&!sc.dataset.done){
+    sc.dataset.done=1;sc.style.transition='opacity .8s';sc.style.opacity=0;
+    toast('看吧，你也不是什么正经人 😏');
+    const r=sc.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70);
+  }
+}
+['mousedown','touchstart'].forEach(ev=>sc.addEventListener(ev,e=>{drawing=true;scratchAt(e);e.preventDefault();},{passive:false}));
+['mousemove','touchmove'].forEach(ev=>sc.addEventListener(ev,e=>{if(drawing){scratchAt(e);e.preventDefault();}},{passive:false}));
+['mouseup','touchend','mouseleave'].forEach(ev=>sc.addEventListener(ev,()=>{if(drawing){drawing=false;check();}}));
+
+/* ================= 危险模式 ================= */
+const soft=[
+  "你今天很好看。<b>（真心的）</b>",
+  "我挺想你的，有空一起吃个饭？",
+  "外面冷，多穿点，别感冒了。",
+  "早点睡，做个好梦。"
+];
+const hot=[
+  "你今天很好看。<b>好看到我一整天都在想，把你抱起来放在洗手台上会是什么手感。</b>",
+  "我挺想你的。<b>想的不是脸，是你锁骨那一小块，和你笑的时候会轻轻抖一下的地方。</b>",
+  "外面冷，多穿点。<b>回家之后可以一件一件脱，我帮你，我很擅长这个环节。</b>",
+  "早点睡。<b>但如果你睡不着，也别硬撑——我有一整套让你累到秒睡的方案。</b>"
+];
+const box=document.getElementById('hotbox');
+function paint(arr){
+  box.innerHTML='';
+  arr.forEach((t,i)=>{
+    const el=document.createElement('div');el.className='line';el.innerHTML=t;box.appendChild(el);
+    setTimeout(()=>el.classList.add('show'),90*i+60);
+  });
+}
+paint(soft);
+const sw=document.getElementById('sw'),swtxt=document.getElementById('swtxt');
+sw.addEventListener('click',e=>{
+  const on=sw.classList.toggle('on');
+  document.body.classList.toggle('hot',on);
+  swtxt.textContent=on?'目前：脸红心跳模式 🔥':'目前：正人君子模式';
+  paint(on?hot:soft);
+  if(on){burst(e.clientX,e.clientY,50);toast('这就受不了了？后面还有呢。');}
+});
+
+/* ================= 抽签 ================= */
+const fates=[
+  "今晚归我安排：<br>你负责躺好，我负责其他全部。",
+  "接吻挑战：<br>不许用手，只能用嘴，输的人明早做早饭。",
+  "你说一个我从没做过的事，<br>今晚就做——这是空白支票。",
+  "关灯，只留一盏小夜灯。<br>然后我会慢慢告诉你，我到底有多喜欢你。",
+  "洗完澡不许擦干头发，<br>过来，我给你吹——顺便吹点别的。",
+  "今晚不聊工作。<br>只聊你想我的时候，都在想什么细节。",
+  "两个人，一条被子，<br>不许背对着我睡，违者加倍处罚。",
+  "我给你按摩三十分钟，<br>从肩膀开始，往哪儿结束你说了算。",
+  "点一份宵夜，喂给对方吃。<br>手不许碰，只能用嘴递。",
+  "今晚我什么都不做——<br>只抱着你。骗你的，我做不到。"
+];
+const slot=document.getElementById('slot');
+document.getElementById('roll').addEventListener('click',e=>{
+  slot.classList.add('rolling');
+  let n=0;const iv=setInterval(()=>{
+    slot.innerHTML=fates[Math.floor(Math.random()*fates.length)];
+    if(++n>13){clearInterval(iv);slot.classList.remove('rolling');burst(e.clientX,e.clientY,36);}
+  },70);
+});
+
+/* ================= 终章 ================= */
+const toastEl=document.getElementById('toast');let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2600);}
+document.getElementById('yes').addEventListener('click',e=>{
+  for(let i=0;i<7;i++)setTimeout(()=>burst(Math.random()*innerWidth,innerHeight*.75,34),i*140);
+  toast('成交。这辈子退货窗口已关闭 ❤️');
+});
+const noBtn=document.getElementById('no');
+let dodge=0;
+function run(){
+  dodge++;
+  if(dodge>5){noBtn.textContent='…行吧，我认输 🥺';noBtn.style.transform='none';return;}
+  noBtn.style.transform=`translate(${(Math.random()-.5)*260}px,${(Math.random()-.5)*110}px) rotate(${(Math.random()-.5)*22}deg)`;
+}
+noBtn.addEventListener('mouseenter',run);
+noBtn.addEventListener('click',()=>{run();toast('这个选项是装饰用的 😌');});
+
+/* ================= 彩蛋：长按名字 ================= */
+let hold;
+document.querySelector('.name').addEventListener('mousedown',()=>{
+  hold=setTimeout(()=>{
+    toast('彩蛋：我把你的名字写进了标题栏，每天都能看见。');
+    document.title='刘雅雯 ❤️ 我想你了';
+    for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth/2,innerHeight/2,50),i*160);
+  },1200);
+});
+['mouseup','mouseleave'].forEach(ev=>document.querySelector('.name').addEventListener(ev,()=>clearTimeout(hold)));
+</script>
+</body>
+</html>
