@@ -4,838 +4,247 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>致刘雅雯 · 一封不太正经的情书</title>
-<style>
-:root{
-  --pink:#ff1a6e;
-  --rose:#ff5f9e;
-  --violet:#e040fb;
-  --gold:#ffd740;
-  --hot:#ff0a4a;
-  --ink:#0a0210;
-  --paper:#fff6fa;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{
-  background:var(--ink);
-  color:var(--paper);
-  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
-  overflow-x:hidden;
-}
-::selection{background:#ff1a6e;color:#fff}
-::-webkit-scrollbar{width:8px}
-::-webkit-scrollbar-track{background:#1a0a25}
-::-webkit-scrollbar-thumb{background:linear-gradient(#ff1a6e,#e040fb);border-radius:8px}
-
-#aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.65;mix-blend-mode:screen;animation:float 18s ease-in-out infinite}
-.b1{width:52vw;height:52vw;background:#ff0a4a;top:-12%;left:-10%}
-.b2{width:46vw;height:46vw;background:#e040fb;bottom:-14%;right:-8%;animation-delay:-6s}
-.b3{width:38vw;height:38vw;background:#ff6d00;top:38%;left:52%;animation-delay:-11s}
-@keyframes float{
-  0%,100%{transform:translate(0,0) scale(1)}
-  33%{transform:translate(6vw,-5vh) scale(1.12)}
-  66%{transform:translate(-5vw,6vh) scale(.92)}
-}
-#hearts{position:fixed;inset:0;z-index:1;pointer-events:none}
-.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-#musicPlayer{
-  position:fixed;right:20px;bottom:20px;z-index:800;
-  background:rgba(20,5,30,.88);
-  border:1px solid rgba(224,64,251,.35);
-  border-radius:20px;padding:14px 18px;
-  backdrop-filter:blur(18px);
-  display:flex;align-items:center;gap:12px;
-  min-width:220px;
-  box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 30px rgba(224,64,251,.15);
-  transition:transform .3s,opacity .3s;
-}
-#musicPlayer:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,26,110,.3),0 0 30px rgba(224,64,251,.2)}
-#musicPlayer.hidden{opacity:0;transform:translateY(30px);pointer-events:none}
-.musicIcon{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff1a6e,#e040fb);display:flex;align-items:center;justify-content:center;flex:none;transition:.3s}
-.musicIcon:hover{transform:scale(1.1);box-shadow:0 0 24px rgba(255,26,110,.7)}
-.musicIcon svg{width:20px;height:20px;fill:#fff}
-.musicInfo{flex:1;min-width:0}
-.musicTitle{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
-.musicArtist{font-size:11px;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.musicControls{display:flex;align-items:center;gap:8px}
-.musicBtn{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;transition:.3s}
-.musicBtn:hover{background:rgba(255,26,110,.35);transform:scale(1.1)}
-.musicBtn svg{width:14px;height:14px;fill:currentColor}
-.progressWrap{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.1);border-radius:0 0 20px 20px;overflow:hidden}
-.progressBar{height:100%;background:linear-gradient(90deg,#ff1a6e,#e040fb);width:0%;transition:width .1s linear}
-#musicToggle{position:fixed;right:20px;bottom:20px;z-index:801;width:50px;height:50px;border-radius:50%;border:none;background:linear-gradient(135deg,#ff1a6e,#e040fb);color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(255,26,110,.6);transition:.3s}
-#musicToggle:hover{transform:scale(1.1)}
-#musicToggle svg{width:22px;height:22px;fill:currentColor}
-#musicPlayer.hidden+#musicToggle{display:flex}
-
-#cur{position:fixed;width:14px;height:14px;border-radius:50%;background:#ff1a6e;box-shadow:0 0 18px 6px rgba(255,26,110,.7);z-index:9999;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s}
-#curRing{position:fixed;width:42px;height:42px;border:1.5px solid rgba(255,255,255,.5);border-radius:50%;z-index:9998;pointer-events:none;transform:translate(-50%,-50%);transition:transform .18s ease-out,border-color .3s}
-body.hot #cur{background:#ff0a4a;box-shadow:0 0 26px 10px rgba(255,10,74,.8)}
-body.hot .b1{background:#ff0a4a}
-body.hot .b2{background:#ff4500}
-
-#gate{position:fixed;inset:0;z-index:500;background:radial-gradient(ellipse at center,#2d0a3d 0%,#05020a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:24px;transition:opacity .9s ease,visibility .9s}
-#gate.gone{opacity:0;visibility:hidden;pointer-events:none}
-#gate h1{font-size:clamp(26px,6vw,54px);letter-spacing:.06em;font-weight:800;background:linear-gradient(100deg,#fff,#ff5f9e,#ffd740,#ff5f9e,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;text-shadow:none}
-@keyframes shine{to{background-position:300% 0}}
-#gate p{opacity:.6;font-size:14px;letter-spacing:.32em}
-.gbtn{position:relative;padding:16px 44px;border:1px solid rgba(255,26,110,.55);border-radius:999px;background:rgba(255,26,110,.1);backdrop-filter:blur(8px);font-size:16px;letter-spacing:.14em;color:#fff;cursor:pointer;overflow:hidden;transition:.35s}
-.gbtn::before{content:"";position:absolute;inset:-2px;background:linear-gradient(100deg,#ff1a6e,#e040fb,#ffd740,#ff1a6e);background-size:400% 100%;border-radius:999px;z-index:-1;opacity:0;transition:.4s;animation:shine 4s linear infinite}
-.gbtn:hover::before{opacity:1}
-.gbtn:hover{background:rgba(255,26,110,.35);box-shadow:0 0 50px rgba(255,26,110,.6),0 0 80px rgba(224,64,251,.3);transform:translateY(-3px);border-color:rgba(255,26,110,.8)}
-.gbtn span{position:relative;z-index:2}
-.gsub{font-size:12px;opacity:.35;letter-spacing:.2em}
-
-main{position:relative;z-index:3}
-section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 22px;position:relative}
-.reveal{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.tag{font-size:12px;letter-spacing:.42em;color:#ff5f9e;opacity:.9;margin-bottom:20px;text-transform:uppercase}
-.h2{font-size:clamp(24px,4.4vw,40px);font-weight:800;letter-spacing:.04em;margin-bottom:16px;text-align:center}
-.sub{opacity:.62;font-size:15px;line-height:2;text-align:center;max-width:640px}
-
-.hi{font-size:clamp(13px,2.4vw,17px);letter-spacing:.5em;opacity:.55;margin-bottom:26px}
-.name{font-size:clamp(52px,15vw,170px);font-weight:900;line-height:.95;letter-spacing:.02em;background:linear-gradient(105deg,#fff 0%,#ff5f9e 25%,#e040fb 50%,#ffd740 72%,#fff 100%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;text-align:center;filter:drop-shadow(0 10px 50px rgba(255,26,110,.5))}
-.name span{display:inline-block;animation:bob 3.6s ease-in-out infinite}
-.name span:nth-child(2){animation-delay:.15s}
-.name span:nth-child(3){animation-delay:.3s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.heroline{margin-top:34px;font-size:clamp(15px,2.6vw,21px);opacity:.8;letter-spacing:.1em;min-height:1.6em}
-.cursorbar{display:inline-block;width:2px;height:1.05em;background:#ff1a6e;vertical-align:-.16em;animation:blink .9s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.scrolldown{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.35em;opacity:.4}
-.scrolldown::after{content:"";display:block;width:1px;height:44px;margin:12px auto 0;background:linear-gradient(#ff1a6e,transparent);animation:drop 1.8s ease-in-out infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-.photos-section{padding:80px 22px}
-.photos-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;max-width:1100px;width:100%;margin-top:38px}
-.photo-frame{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,26,110,.2);cursor:pointer;transition:.4s cubic-bezier(.4,.2,.2,1)}
-.photo-frame:hover{transform:translateY(-8px) rotate(-2deg);box-shadow:0 20px 50px rgba(255,26,110,.3),0 0 30px rgba(224,64,251,.2);z-index:10;border-color:rgba(255,26,110,.5)}
-.photo-frame:nth-child(odd):hover{transform:translateY(-8px) rotate(2deg)}
-.photo-frame img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.photo-frame:hover img{transform:scale(1.05)}
-.photo-date{position:absolute;bottom:0;left:0;right:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:11px;letter-spacing:.1em;opacity:0;transform:translateY(10px);transition:.3s}
-.photo-frame:hover .photo-date{opacity:1;transform:none}
-.photo-hint{margin-top:16px;font-size:12px;opacity:.4;letter-spacing:.2em}
-
-.timer{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:34px}
-.unit{min-width:104px;padding:20px 14px;border-radius:20px;text-align:center;background:rgba(255,26,110,.07);border:1px solid rgba(255,26,110,.18);backdrop-filter:blur(14px)}
-.unit b{display:block;font-size:clamp(26px,5vw,40px);font-weight:800;background:linear-gradient(180deg,#fff,#ff5f9e);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.unit i{font-style:normal;font-size:11px;letter-spacing:.28em;opacity:.5}
-.dateset{margin-top:26px;font-size:12px;opacity:.45;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
-.dateset input{background:rgba(255,26,110,.1);border:1px solid rgba(255,26,110,.25);color:#fff;padding:7px 12px;border-radius:10px;font-family:inherit}
-
-.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;max-width:1100px;width:100%;margin-top:38px}
-.card{position:relative;height:190px;perspective:1200px;cursor:pointer}
-.inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
-.card.flip .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;border:1px solid rgba(255,26,110,.2);backdrop-filter:blur(14px)}
-.front{background:linear-gradient(150deg,rgba(255,26,110,.18),rgba(224,64,251,.14))}
-.front .q{font-size:38px;opacity:.9;margin-bottom:10px}
-.front .t{margin-top:4px;font-size:12px;letter-spacing:.24em;opacity:.65;background:linear-gradient(90deg,#ff5f9e,#e040fb);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
-.back{transform:rotateY(180deg);background:linear-gradient(150deg,rgba(255,10,74,.32),rgba(160,10,220,.38));font-size:15px;line-height:1.9;letter-spacing:.03em;box-shadow:0 0 50px rgba(255,26,110,.5)}
-body.hot .back{background:linear-gradient(150deg,rgba(255,10,74,.45),rgba(220,20,60,.5))}
-
-.scratch-wrap{position:relative;width:min(560px,92vw);height:230px;margin-top:36px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,26,110,.3);box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 40px rgba(255,26,110,.15)}
-.scratch-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:clamp(16px,3.4vw,22px);line-height:1.9;font-weight:700;background:linear-gradient(140deg,#ff0a4a,#e040fb 50%,#ff6d00);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.35)}
-#scratch{position:absolute;inset:0;cursor:pointer;touch-action:none}
-.hint{margin-top:14px;font-size:12px;letter-spacing:.26em;opacity:.42}
-
-.switchbar{display:flex;align-items:center;gap:16px;margin-top:26px;padding:12px 22px;border-radius:999px;background:rgba(255,26,110,.07);border:1px solid rgba(255,26,110,.2)}
-.switch{position:relative;width:60px;height:32px;border-radius:999px;background:rgba(255,255,255,.12);transition:.4s;cursor:pointer;flex:none}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.4s cubic-bezier(.5,1.6,.4,1)}
-.switch.on{background:linear-gradient(90deg,#ff0a4a,#ff6d00);box-shadow:0 0 30px rgba(255,10,74,.7)}
-.switch.on::after{left:31px}
-.switchbar span{font-size:13px;letter-spacing:.18em;opacity:.8}
-.hotbox{margin-top:34px;max-width:800px;width:100%;display:grid;gap:14px}
-.line{padding:20px 24px;border-radius:18px;background:rgba(255,26,110,.06);border:1px solid rgba(255,26,110,.15);font-size:16px;line-height:1.9;opacity:0;transform:translateX(-24px);transition:.6s}
-.line.show{opacity:1;transform:none}
-.line b{color:#ff5f9e}
-body.hot .line{border-color:rgba(255,10,74,.4);background:rgba(255,10,74,.1)}
-body.hot .line b{color:#ffd740}
-
-.slot{margin-top:34px;width:min(680px,94vw);min-height:150px;border-radius:24px;background:linear-gradient(150deg,rgba(255,26,110,.08),rgba(224,64,251,.04));border:1px solid rgba(255,26,110,.18);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;font-size:clamp(16px,3vw,21px);line-height:1.9;letter-spacing:.03em;transition:.4s}
-.slot.rolling{filter:blur(3px);opacity:.6;transform:scale(.98)}
-.btn{margin-top:24px;padding:15px 40px;border-radius:999px;border:1px solid rgba(255,26,110,.6);background:rgba(255,26,110,.12);color:#fff;font-size:15px;letter-spacing:.16em;font-family:inherit;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%);transition:.5s}
-.btn:hover::after{transform:translateX(100%)}
-.btn:hover{background:rgba(255,26,110,.35);box-shadow:0 0 50px rgba(255,26,110,.55),0 0 80px rgba(224,64,251,.25);transform:translateY(-2px);border-color:rgba(255,26,110,.9)}
-
-#final{gap:8px}
-.bigheart{font-size:clamp(70px,16vw,150px);animation:beat 1.15s ease-in-out infinite;filter:drop-shadow(0 0 50px rgba(255,10,74,.8))}
-@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.13)}}
-.vow{max-width:660px;text-align:center;font-size:clamp(15px,2.6vw,19px);line-height:2.3;opacity:.85;margin-top:24px}
-.sign{margin-top:44px;font-size:13px;letter-spacing:.34em;opacity:.42}
-.yes{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-.no{position:relative;transition:transform .25s cubic-bezier(.5,1.6,.4,1)}
-
-#lightbox{position:fixed;inset:0;z-index:1000;background:rgba(5,2,10,.95);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.4s;cursor:zoom-out}
-#lightbox.show{opacity:1;visibility:visible}
-#lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 80px rgba(0,0,0,.8),0 0 60px rgba(255,26,110,.2);transform:scale(.9);transition:.3s}
-#lightbox.show img{transform:scale(1)}
-#lightbox-close{position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:50%;background:rgba(255,26,110,.2);border:1px solid rgba(255,26,110,.4);color:#fff;font-size:24px;cursor:pointer;transition:.3s}
-#lightbox-close:hover{background:rgba(255,26,110,.5);transform:rotate(90deg)}
-.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,26,110,.2);border:1px solid rgba(255,26,110,.3);color:#fff;font-size:24px;cursor:pointer;transition:.3s}
-.lightbox-nav:hover{background:rgba(255,26,110,.45)}
-#lightbox-prev{left:24px}
-#lightbox-next{right:24px}
-
-footer{padding:52px 20px 70px;text-align:center;font-size:11px;letter-spacing:.3em;opacity:.25;position:relative;z-index:3}
-.toast{position:fixed;left:50%;bottom:44px;transform:translate(-50%,30px);z-index:900;padding:14px 28px;border-radius:999px;background:rgba(20,5,30,.92);border:1px solid rgba(255,26,110,.5);backdrop-filter:blur(12px);font-size:14px;letter-spacing:.08em;opacity:0;transition:.5s;pointer-events:none;box-shadow:0 0 30px rgba(255,26,110,.3)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:640px){
-  body{cursor:auto}
-  #cur,#curRing{display:none}
-  .card{height:170px}
-  #musicPlayer{right:10px;bottom:10px;min-width:180px;padding:10px 14px}
-  .photos-wall{grid-template-columns:repeat(2,1fr)}
-  .lightbox-nav{width:40px;height:40px;font-size:18px}
-  #lightbox-prev{left:10px}
-  #lightbox-next{right:10px}
-}
-</style>
+<meta name="description" content="一封写给你的、只属于两个人的页面。" />
+<meta property="og:title" content="致刘雅雯 · 一封不太正经的情书" />
+<meta property="og:description" content="只属于两个人的页面，建议戴上耳机打开。" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8efd4'/%3E%3Cstop offset='0.45' stop-color='%23d4af37'/%3E%3Cstop offset='1' stop-color='%238a6d1f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%230a0710'/%3E%3Cpath d='M32 50 C15 40 8 27 18 20.5 C25.5 15.5 32 23 32 25 C32 23 38.5 15.5 46 20.5 C56 27 49 40 32 50 Z' fill='url(%23gold)'/%3E%3C/svg%3E" />
+<!-- 字体：走自托管镜像（不经 Google），带完整系统兜底 -->
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" />
+<link rel="stylesheet" href="css/themes.css" />
+<link rel="stylesheet" href="css/base.css" />
 </head>
-<body>
+<body class="locked" data-theme="rose">
 
-<div id="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<canvas id="hearts"></canvas>
-<div class="grain"></div>
-<div id="cur"></div><div id="curRing"></div>
+<!-- ===== 背景层：光斑 + 星尘/心形粒子 + 噪点 ===== -->
+<div id="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
-<div id="musicPlayer">
-  <div class="musicIcon" id="musicIcon">
-    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-  </div>
-  <div class="musicInfo">
-    <div class="musicTitle" id="musicTitle">选择一首歌</div>
-    <div class="musicArtist" id="musicArtist">为这个夜晚加点氛围</div>
-  </div>
-  <div class="musicControls">
-    <button class="musicBtn" id="prevBtn" title="上一首">
-      <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-    </button>
-    <button class="musicBtn" id="playBtn" title="播放/暂停">
-      <svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
-    </button>
-    <button class="musicBtn" id="nextBtn" title="下一首">
-      <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-    </button>
-  </div>
-  <div class="progressWrap"><div class="progressBar" id="progressBar"></div></div>
+<!-- 主题切换过渡遮罩 -->
+<div class="theme-shade gold" aria-hidden="true"></div>
+<div class="theme-shade rose" aria-hidden="true"></div>
+
+<!-- 顶部滚动进度条 -->
+<div id="scrollbar" aria-hidden="true"></div>
+
+<!-- ===== 自定义光标 ===== -->
+<div id="cur" aria-hidden="true"></div>
+<div id="curRing" aria-hidden="true"></div>
+
+<!-- ===== 右上角：主题切换 + 静音 ===== -->
+<div class="topdock">
+  <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.7 4.7L18 9.2l-4.3 1.5L12 15.4l-1.7-4.7L6 9.2l4.3-1.5z"/><circle cx="18.5" cy="18" r="1.8"/></svg>
+    <span id="themeLabel">金色剧场</span>
+  </button>
+  <button class="iconbtn" id="muteBtn" role="switch" aria-checked="false" aria-label="静音">
+    <svg id="muteIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
 </div>
-<button id="musicToggle" title="显示播放器">
-  <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-</button>
-<audio id="audioPlayer" preload="auto"></audio>
 
+<!-- ===== 音乐播放器 ===== -->
+<div id="musicPlayer">
+  <div class="mp-top">
+    <div class="mp-icon" id="mpIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+    <div class="mp-info">
+      <div class="mp-title" id="mpTitle">选择一首歌</div>
+      <div class="mp-artist" id="mpArtist">为这个夜晚加点氛围</div>
+    </div>
+    <button class="mp-mini" id="mpMini" title="收起播放器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  </div>
+  <canvas class="mp-spectrum" id="mpSpec" width="308" height="34" aria-hidden="true"></canvas>
+  <div class="mp-controls">
+    <button class="mp-btn" id="mpPrev" title="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+    <button class="mp-btn mp-play" id="mpPlay" title="播放 / 暂停"><svg viewBox="0 0 24 24" id="playIcon" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="mp-btn" id="mpNext" title="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+    <div class="mp-bar"><i id="mpBar"></i></div>
+    <div class="mp-time" id="mpTime">0:00 / 0:00</div>
+  </div>
+  <div class="mp-note">收起后点右下角音符找回 · 右上角喇叭可静音</div>
+</div>
+<button id="musicToggle" title="显示播放器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></button>
+<audio id="audioPlayer" preload="none"></audio>
+
+<!-- ===== 入场门 ===== -->
 <div id="gate">
-  <p class="gsub">A PRIVATE LETTER · 仅一人可读</p>
+  <div class="gate-badge">A PRIVATE LETTER · 仅一人可读</div>
   <h1>刘雅雯，这页有点烫<br>你确定要点开吗？</h1>
-  <button class="gbtn" id="enter"><span>有什么不敢的 →</span></button>
-  <p>建议戴上耳机 · 别让别人看见</p>
+  <button class="gbtn" id="gateEnter">有啥不敢的→</button>
+  <p class="gate-note">建议戴上耳机 · 别让别人看见</p>
 </div>
 
 <main>
-
-<section id="hero">
-  <div class="hi">FOR THE ONE &amp; ONLY</div>
-  <div class="name"><span>刘</span><span>雅</span><span>雯</span></div>
-  <div class="heroline"><span id="typed"></span><span class="cursorbar"></span></div>
-  <div class="scrolldown">往下滑</div>
-</section>
-
-<section class="photos-section">
-  <div class="reveal" style="width:100%;display:flex;flex-direction:column;align-items:center">
-    <div class="tag">our moments</div>
-    <h2 class="h2">这一年，每一个瞬间都想记住</h2>
-    <p class="sub">有些照片不用修，你站在那里就够了。<br>当然，修了更好看——但我更喜欢原图里的你。</p>
-    <div class="photos-wall" id="photosWall"></div>
-    <div class="photo-hint">点击图片可以放大看（有些细节我只在放大时才敢看）</div>
-  </div>
-</section>
-
-<section>
-  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
-    <div class="tag">since the day one</div>
-    <h2 class="h2">我们已经一起相爱了</h2>
-    <p class="sub">这是我这辈子花得最值的一笔时间。<br>而且我还想继续挥霍，直到破产为止。</p>
-    <div class="timer">
-      <div class="unit"><b id="d">0</b><i>DAYS</i></div>
-      <div class="unit"><b id="h">0</b><i>HOURS</i></div>
-      <div class="unit"><b id="m">0</b><i>MINS</i></div>
-      <div class="unit"><b id="s">0</b><i>SECS</i></div>
-      <div class="unit"><b id="k">0</b><i>KISSES*</i></div>
+  <!-- ===== Hero ===== -->
+  <section id="hero">
+    <div class="hi">FOR THE ONE &amp; ONLY</div>
+    <div class="name"><span>刘</span><span>雅</span><span>雯</span></div>
+    <div class="heroline"><span id="typed"></span><span class="cursorbar"></span></div>
+    <div class="scrolldown">往下滑</div>
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+      <span>往下滑</span><span class="cue-arrow">▼</span><span>后面还有更多彩蛋</span>
     </div>
-    <div class="dateset">
-      在一起的日子：<input type="date" id="startDate" />
-      <span>* 按每天保底 8 个亲亲估算，欠的请尽快补上</span>
+  </section>
+
+  <!-- ===== 照片墙 ===== -->
+  <section class="photos-section">
+    <div class="reveal" style="width:100%;display:flex;flex-direction:column;align-items:center">
+      <div class="tag">our moments</div>
+      <h2 class="h2">这一年，每一个瞬间都想记住</h2>
+      <p class="sub">有些照片不用修，你站在那里就够了。<br>当然，修了更好看——但我更喜欢原图里的你。</p>
+      <div class="photos-wall" id="photosWall">
+        <figure class="photo-frame" data-date="2025.08.27"><img src="photos/photo01.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo02.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo03.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo04.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2025.10.28"><img src="photos/photo05.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2025.12.14"><img src="photos/photo06.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2026.01.10"><img src="photos/photo07.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2026.03.31"><img src="photos/photo08.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2026.04.28"><img src="photos/photo09.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2026.08.06"><img src="photos/photo10.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2026.10.28"><img src="photos/photo11.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2026.10.28"><img src="photos/photo12.jpg" alt="我们的照片" loading="lazy" /></figure>
+      </div>
+      <div class="photo-hint">点击图片可以放大看（有些细节我只在放大时才敢看）</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="reveal" style="width:100%;display:flex;flex-direction:column;align-items:center">
-    <div class="tag">tap to reveal</div>
-    <h2 class="h2">几张卡牌，翻开瞧一瞧</h2>
-    <p class="sub">记得留两张晚上偷偷看。</p>
-    <div class="deck" id="deck"></div>
-  </div>
-</section>
-
-<section>
-  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
-    <div class="tag">scratch me</div>
-    <h2 class="h2">刮开这张，别脸红</h2>
-    <p class="sub">用手指（或鼠标）用力一点，我喜欢用力一点。</p>
-    <div class="scratch-wrap">
-      <div class="scratch-msg" id="smsg">今晚不用穿睡衣了——<br>穿上次买的情趣内衣和粉红小尾巴，<br>我要拿那个皮鞭抽你屁屁</div>
-      <canvas id="scratch"></canvas>
+  <!-- ===== 纪念日计时器 ===== -->
+  <section id="moments">
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+      <div class="tag">since the day one</div>
+      <h2 class="h2">我们已经一起相爱了<br><span class="love-days" id="loveDays">— 天</span></h2>
+      <p class="sub">这是我这辈子花得最值的一笔时间。<br>而且我还想继续挥霍，直到破产为止。</p>
+      <button class="btn ghost moment-add-btn" id="momentAddBtn">＋ 添加纪念日</button>
+      <div class="moments-grid" id="momentsGrid"></div>
+      <div class="wish-stats" id="kissStats"></div>
     </div>
-    <div class="hint">刮开 65% 自动揭晓</div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="reveal" style="display:flex;flex-direction:column;align-items:center;width:100%">
-    <div class="tag">warning · 18+</div>
-    <h2 class="h2">要不要，把火调大一点？</h2>
-    <p class="sub">左边是我在朋友面前说的。<br>右边是我只对你说的。</p>
-    <div class="switchbar"><div class="switch" id="sw"></div><span id="swtxt">目前：正人君子模式</span></div>
-    <div class="hotbox" id="hotbox"></div>
-  </div>
-</section>
-
-<section>
-  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
-    <div class="tag">tonight's plan</div>
-    <h2 class="h2">今晚玩什么，交给天意（已经全部更新了哦）</h2>
-    <p class="sub">抽到什么做什么，不许赖账。<br>（赖账的惩罚由我现场决定）</p>
-    <div class="slot" id="slot">点下面那个按钮，开始抽签吧。</div>
-    <button class="btn" id="roll">抽 一 签</button>
-  </div>
-</section>
-
-<section id="final">
-  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
-    <div class="bigheart">❤️</div>
-    <h2 class="h2" style="margin-top:24px">刘雅雯，正式点说几句</h2>
-    <p class="vow">
-      我们认识好久好久了，久到我已经忘了没有你的日子是怎么过的。<br>
-      你在我旁边打哈欠的样子、生气时故意不看我的样子、<br>
-      撒娇的样子、抠鼻屎的样子、抢我碗里肉的样子、<br>
-      偷吃零食吃得满脸的样子、还有开心到唱歌跳舞手舞足蹈的样子——<br>
-      我全都要，一样都不许少，陪我到老。<br><br>
-      所以，别的花样就不整太多啦，我直接深情的对你说：<br>
-      <b style="color:#ff5f9e">往后余生，白天归你管，晚上归我抱。</b>
-    </p>
-    <div class="yes">
-      <button class="btn" id="yes">我 愿 意 ❤️</button>
-      <button class="btn no" id="no">让我想想…</button>
+  <!-- ===== 翻牌卡 ===== -->
+  <section>
+    <div class="reveal" style="width:100%;display:flex;flex-direction:column;align-items:center">
+      <div class="tag">tap to reveal</div>
+      <h2 class="h2">几张卡牌，翻开瞧一瞧</h2>
+      <p class="sub">记得留两张晚上偷偷看。</p>
+      <div class="deck" id="deck"></div>
     </div>
-  </div>
-  <div class="sign">— 你的，那个总想抱你的人</div>
-</section>
+  </section>
 
+  <!-- ===== 刮刮乐 ===== -->
+  <section>
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+      <div class="tag">scratch me</div>
+      <h2 class="h2">刮开这张，别脸红</h2>
+      <p class="sub">用手指（或鼠标）用力一点，我喜欢用力一点。<br>刮开约 4 成就自动揭晓，一次刮个够。</p>
+      <div class="sc-stack" id="scStack">
+        <div class="sc-track" id="scTrack"></div>
+      </div>
+      <button class="sc-again" id="scAgain">← 换一张</button>
+      <div class="sc-indicator" id="scInd">点一张卡片，把它抽出来刮开</div>
+      <div class="hint">六张卡，六句骚话——刮开之前别让好奇心咬你。</div>
+    </div>
+  </section>
+
+  <!-- ===== 双模式 ===== -->
+  <section>
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;width:100%">
+      <div class="tag">warning · 18+</div>
+      <h2 class="h2">要不要，把火调大一点？</h2>
+      <p class="sub">左边是我在朋友面前说的。<br>右边是我只对你说的。</p>
+      <div class="switchbar"><div class="switch" id="sw" role="switch" aria-checked="false"></div><span id="swtxt">目前：正人君子模式</span></div>
+      <div class="hotbox" id="hotbox"></div>
+    </div>
+  </section>
+
+  <!-- ===== 抽签机 ===== -->
+  <section>
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+      <div class="tag">tonight's plan</div>
+      <h2 class="h2">今晚玩什么，交给天意</h2>
+      <p class="sub">抽到什么做什么，不许赖账。<br>（赖账的惩罚由我现场决定）</p>
+      <div class="slot" id="slot">点下面那个按钮，开始抽签吧。</div>
+      <button class="btn" id="roll">抽 一 签</button>
+    </div>
+  </section>
+
+  <!-- ===== 心愿单 ===== -->
+  <section id="wishes">
+    <div class="reveal" style="width:100%;display:flex;flex-direction:column;align-items:center">
+      <div class="tag">her wishlist</div>
+      <h2 class="h2">你的心愿单</h2>
+      <p class="sub">写下一个心愿，再告诉我想用什么来换。<br>剩下的，交给我。</p>
+      <div class="wish-form">
+        <textarea id="wishInput" placeholder="写下你的心愿……（比如：带我去看海）"></textarea>
+        <button class="btn" id="wishBtn">许 下 心 愿</button>
+      </div>
+      <div class="wish-reward" id="wishReward" hidden>
+        <p id="wishRewardText"></p>
+        <input id="rewardInput" type="text" placeholder="比如：陪你打一晚上游戏 / 给你做一顿饭……" />
+        <div class="wish-reward-actions">
+          <button class="btn" id="rewardBtn">就这样说定了</button>
+          <button class="btn ghost" id="rewardCancel">再想想</button>
+        </div>
+      </div>
+      <div class="wish-stats">已许下 <b id="wishCount">0</b> 个心愿 · 已兑现 <b id="wishDoneCount">0</b> 个</div>
+      <div class="wish-wall" id="wishWall"></div>
+    </div>
+  </section>
+
+  <!-- ===== 终章 ===== -->
+  <section id="final">
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+      <div class="bigheart">❤️</div>
+      <h2 class="h2" style="margin-top:22px">刘雅雯，正式点说几句</h2>
+      <p class="vow">
+        我们认识好久好久了，久到我已经忘了没有你的日子是怎么过的。<br>
+        你在我旁边打哈欠的样子、生气时故意不看我的样子、<br>
+        撒娇的样子、抠鼻屎的样子、抢我碗里肉的样子、<br>
+        偷吃零食吃得满脸的样子、还有开心到唱歌跳舞手舞足蹈的样子——<br>
+        我全都要，一样都不许少，陪我到老。<br><br>
+        所以，别的花样就不整太多啦，我直接深情的对你说：<br>
+        <b>往后余生，白天归你管，晚上归我抱。</b>
+      </p>
+      <div class="yes">
+        <button class="btn" id="yes">我 愿 意</button>
+        <button class="btn ghost no" id="no">让我想想…</button>
+      </div>
+    </div>
+    <div class="sign">— 你的，那个总想抱你的人</div>
+  </section>
 </main>
 
+<!-- ===== Lightbox ===== -->
 <div id="lightbox">
-  <button id="lightbox-close">×</button>
-  <button class="lightbox-nav" id="lightbox-prev">‹</button>
-  <img id="lightboxImg" src="" alt="" />
-  <button class="lightbox-nav" id="lightbox-next">›</button>
+  <button id="lbClose" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn" id="lbPrev" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="lb-stage">
+    <img id="lbImg" src="" alt="照片大图" />
+    <div class="lb-date" id="lbDate"></div>
+  </div>
+  <button class="lb-btn" id="lbNext" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 
 <footer>MADE WITH ❤️ &amp; 一点点坏心思 · FOR 刘雅雯</footer>
-<div class="toast" id="toast"></div>
 
-<script>
-var playlist = [
-  {title:"A Thousand Years", artist:"Christina Perri", url:"https://music.163.com/song/media/outer/url?id=409872065.mp3"},
-  {title:"Beautiful in White", artist:"Westlife", url:"https://music.163.com/song/media/outer/url?id=536099160.mp3"},
-  {title:"Perfect", artist:"Ed Sheeran", url:"https://music.163.com/song/media/outer/url?id=449818741.mp3"},
-  {title:"All of Me", artist:"John Legend", url:"https://music.163.com/song/media/outer/url?id=27731176.mp3"},
-  {title:"My Heart Will Go On", artist:"Celine Dion", url:"https://music.163.com/song/media/outer/url?id=27934664.mp3"},
-  {title:"慢慢喜欢你", artist:"莫文蔚", url:"https://music.163.com/song/media/outer/url?id=553755659.mp3"}
-];
+<!-- ===== 添加纪念日弹窗 ===== -->
+<div class="modal" id="momentModal" hidden>
+  <div class="modal-box">
+    <h3>添加纪念日</h3>
+    <input id="momentName" placeholder="名称，如：第一次旅行" />
+    <input id="momentDate" type="date" />
+    <div class="modal-actions">
+      <button class="btn" id="momentAdd">加 入</button>
+      <button class="btn ghost" id="momentCancel">取 消</button>
+    </div>
+  </div>
+</div>
 
-var lines = [
-  "在我这儿，你排第一，第二名空着。",
-  "别对我笑，我一看就走神，走神就想亲你。",
-  "今天也想你，想得有点不太正经。",
-  "我承认，我对你有非分之想，且不打算改。"
-];
+<div class="toast" id="toast" role="status"></div>
 
-var photos = [
-  {file:"photos/photo01.jpg", date:"2025.08.27"},
-  {file:"photos/photo02.jpg", date:"2025.08.28"},
-  {file:"photos/photo03.jpg", date:"2025.08.28"},
-  {file:"photos/photo04.jpg", date:"2025.08.28"},
-  {file:"photos/photo05.jpg", date:"2025.10.28"},
-  {file:"photos/photo06.jpg", date:"2025.12.14"},
-  {file:"photos/photo07.jpg", date:"2026.01.10"},
-  {file:"photos/photo08.jpg", date:"2026.03.31"},
-  {file:"photos/photo09.jpg", date:"2026.04.28"},
-  {file:"photos/photo10.jpg", date:"2026.08.06"}
-];
-
-var cards = [
-  {q:"🌙", t:"深夜版", m:"你睡了吗？<br>没睡的话，把被子分我一半，<br>体温也分我一半。"},
-  {q:"👀", t:"实话版", m:"我今天盯着你看了很久。<br>不是走神。<br>是在想哪个姿势会让你先求饶。"},
-  {q:"🔥", t:"危险版", m:"你弯腰的时候，<br>我脑子里已经把今晚过了一遍。<br>主角是你，结局是腰酸。"},
-  {q:"🍷", t:"微醺版", m:"我酒量是装的，<br>只是想让你送我回家。<br>到了家门口我也不想清醒，<br>想把你压在门板上听你喘。"},
-  {q:"🫦", t:"不讲理版", m:"我数三声。<br>你要么过来坐我腿上，<br>要么躺到我床上。<br>没有第三个选项。"},
-  {q:"💍", t:"认真版", m:"玩笑归玩笑。<br>如果你要选一个长期姿势，<br>我希望是我在你身上。"},
-  {q:"🚿", t:"浴室版", m:"你后颈的水珠往下淌，<br>我跟着一路亲下去。<br>最后它停在哪，我就亲到哪。"},
-  {q:"👔", t:"衬衫版", m:"期待你穿我的白衬衫。<br>但更期待的，<br>是扣子被我一粒粒咬开的画面。"},
-  {q:"🎧", t:"耳机版", m:"别压着声音。<br>我想听你的呼吸乱掉，<br>然后承认是因为我。"},
-  {q:"🎬", t:"电影版", m:"电影演了什么我完全不知道。<br>只记得你吃爆米花时嘴唇一动一动，<br>想低头咬住。"},
-  {q:"❄️", t:"空调版", m:"你说热就脱啊。<br>反正我会让你更热，<br>而且保证不会让你感冒。"},
-  {q:"👔", t:"领带版", m:"我教你打领带。<br>学会了以后，<br>你负责用牙齿把它解开。"},
-  {q:"💪", t:"练习版", m:"想在你身上练一个动作。<br>不是俯卧撑，<br>是让你双腿发软的那种运动。"},
-  {q:"💧", t:"喝水版", m:"你嘴上沾了点水。<br>别擦，我尝一下。<br>如果不够，我再喂你点别的。"},
-  {q:"🌧️", t:"雨水版", m:"你躲雨躲进我怀里的时候，<br>我就在想：<br>你亲起来会不会像这场雨一样湿。"},
-  {q:"🌙", t:"预告版", m:"今晚不着急睡。<br>先让你安静，再让你高声，<br>最后让你咬着我肩膀睡过去。"}
-];
-
-var soft = [
-  "你好好看——<br>我每次看向你，都像第一次遇见星光。",
-  "你身上好香——<br>那是我闻过最温柔的味道，连风都愿意在你身边停留。",
-  "你穿这件衣服真好看——<br>但更好看的是你穿着它朝我走来时，我心里盛开的欢喜。",
-  "你声音真好听——<br>像深夜的溪水，轻轻一响，就把我的世界抚平了。",
-  "你手好小——<br>可偏偏能把我所有不安都握住，刚刚好。",
-  "你锁骨好漂亮——<br>像月光落下的弧度，让我想用一生的温柔去守护。",
-  "你腰好细——<br>我伸手就能环住你，也环住了我全部的归途。",
-  "你腿真长——<br>每走一步，都像踩在我心跳的节拍上。",
-  "你脸好红——<br>别害羞，你所有的样子，都是我爱上你的理由。",
-  "你笑起来真好看——<br>像是全世界的好运，都悄悄落进了我眼里。",
-  "你头发好软——<br>让我想一直抱着你，把所有的温柔都揉进你发梢里。",
-  "早点睡——<br>梦里要有我，因为我的梦里，全是你。"
-];
-
-var hot = [
-  "你好好看——<br>好看到我想把你压在镜子上，让你亲眼看看你被我弄到受不了的样子。",
-  "你身上好香——<br>香到我想从你颈窝开始舔，一路舔到你腿根，把你的味道全尝一遍。",
-  "你穿这件衣服真好看——<br>但我更想用牙一颗一颗咬开它，让你什么也不穿地坐我腿上。",
-  "你声音真好听——<br>尤其是你压着声音叫我“老公”的时候，我每次都忍不住更用力。",
-  "你手好小——<br>小到刚好能握住我，而我刚好能把你两只手腕扣在我胸口。",
-  "你锁骨好漂亮——<br>我想吸出印，再往下咬，听到你吸气声就停下来舔一舔。",
-  "你腰好细——<br>我一手掐着你的腰，一手捂住你的嘴，看你还敢不敢乱动。",
-  "你腿真长——<br>缠在我腰上的时候，我唯一想做的就是让你缠得更紧。",
-  "你脸好红——<br>等下你全身上下都会红；我会慢慢告诉你，哪一处最可爱。",
-  "你笑起来真好看——<br>但我想看你笑到最后变成哭着求我，那才是最好看的样子。",
-  "你头发好软——<br>散在枕头上的时候很好看，被我拽着往后仰的时候更好看。",
-  "早点睡——<br>不过睡之前，我要先让你累到连手指都不想动，再抱着你睡。"
-];
-
-var fates = [
-  "今晚归我安排：<br>你负责躺好，我负责其他全部。",
-  "今晚规则只有一条：<br>你要么抓紧我，要么抓紧床单，不许腾出手来捂嘴。",
-  "我说\"只亲一下\"，意思是：<br>亲到你觉得够了，但我觉得不够。",
-  "你的手别到处乱抓，<br>抓头发也行，抓床单也行，就是别想推开我。",
-  "我今晚想看你慢慢失控：<br>从咬着下唇，到声音漏出来，到只会说\"还要\"。",
-  "你穿不穿都行——<br>反正我昨晚梦里已经帮你脱过一次了，今晚补个实际体验。",
-  "我想用舌尖在你后颈画圈，<br>画到你说痒，我就换个不痒的地方继续。",
-  "窗帘留一条缝，灯留一盏，<br>我要看清楚你为我颤抖的每一个瞬间。",
-  "你不用主动，今晚我来；<br>但你可以哭，可以求饶，可以抱我更紧。",
-  "我要从你肩膀开始亲，不是亲上去，<br>是咬住衣领，慢慢往下拽。",
-  "你腰这么软，别浪费——<br>我数三声，你要是不按住我，我就亲到你说不出话。",
-  "你不许背对着我睡，<br>非要侧过去的话，我就从背后贴上来，让你知道躲不掉。",
-  "今晚你喊我的时候我要听清楚；<br>喊不清楚的话，我会慢下来，等你重新叫一遍。",
-  "我帮你脱衣服，不用手，<br>用牙，用呼吸，用我越来越不听话的理智。",
-  "你说我坏？我还有更坏的：<br>亲到你腿软，然后停下来，问你还敢不敢说我坏。",
-  "你锁骨上面缺一个印，<br>腰侧缺五个，大腿内侧缺一排——我给你补齐。",
-  "今晚你不是失眠，是累睡着的；<br>而且睡之前，你嘴里还会一直念着我的名字。",
-  "我想听你从\"别闹\"变成\"别停\"，<br>这个过程，够玩一整晚。",
-  "手借我一下，放到你心口，<br>让我量一量，你有多想让我亲下来。",
-  "你脖子上有我的记号，背上也有，<br>明天洗澡的时候，你会一边脸红一边想起今晚。",
-  "我保证你明早起得来<br>因为我会亲自给你做早餐，顺便帮你揉腰。",
-  "今晚想听你喘着气<br>问我到底是吃定你了，还是想被你吃掉。",
-  "今晚你喊“老公”的时候，我要喊清楚；<br>喊不清楚的话，我会慢下来，等你重新叫一遍。",
-  "我要你把脸埋进我颈窝，那样你喘出来的热气，正好落在我最想你的位置。"
-];
-
-var saved = localStorage.getItem('lyw_start') || '2025-08-28';
-
-/* ---- music ---- */
-var currentTrack = 0, isPlaying = false;
-var audio = document.getElementById('audioPlayer');
-var playBtn = document.getElementById('playBtn');
-var prevBtn = document.getElementById('prevBtn');
-var nextBtn = document.getElementById('nextBtn');
-var playIcon = document.getElementById('playIcon');
-var musicTitle = document.getElementById('musicTitle');
-var musicArtist = document.getElementById('musicArtist');
-var progressBar = document.getElementById('progressBar');
-var musicPlayer = document.getElementById('musicPlayer');
-var musicToggle = document.getElementById('musicToggle');
-var musicIcon = document.getElementById('musicIcon');
-
-function loadTrack(i) {
-  currentTrack = i;
-  audio.src = playlist[i].url;
-  musicTitle.textContent = playlist[i].title;
-  musicArtist.textContent = playlist[i].artist;
-  if (isPlaying) audio.play().catch(function() {});
-}
-function togglePlay() {
-  if (!audio.src) loadTrack(0);
-  if (isPlaying) {
-    audio.pause();
-    isPlaying = false;
-    playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-  } else {
-    audio.play().then(function() {
-      isPlaying = true;
-      playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-    }).catch(function() {});
-  }
-}
-playBtn.addEventListener('click', togglePlay);
-musicIcon.addEventListener('click', togglePlay);
-prevBtn.addEventListener('click', function() {
-  loadTrack((currentTrack - 1 + playlist.length) % playlist.length);
-  if (isPlaying) audio.play().catch(function() {});
-});
-nextBtn.addEventListener('click', function() {
-  loadTrack((currentTrack + 1) % playlist.length);
-  if (isPlaying) audio.play().catch(function() {});
-});
-audio.addEventListener('timeupdate', function() {
-  if (audio.duration) progressBar.style.width = (audio.currentTime / audio.duration * 100) + '%';
-});
-audio.addEventListener('ended', function() {
-  loadTrack((currentTrack + 1) % playlist.length);
-  audio.play().catch(function() {});
-});
-musicToggle.addEventListener('click', function() { musicPlayer.classList.remove('hidden'); });
-musicPlayer.addEventListener('dblclick', function() { musicPlayer.classList.add('hidden'); });
-loadTrack(0);
-
-/* ---- cursor ---- */
-var cur = document.getElementById('cur'), ring = document.getElementById('curRing');
-var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-document.addEventListener('mousemove', function(e) {
-  mx = e.clientX;
-  my = e.clientY;
-  cur.style.left = mx + 'px';
-  cur.style.top = my + 'px';
-});
-(function loop() {
-  rx += (mx - rx) * .16;
-  ry += (my - ry) * .16;
-  ring.style.left = rx + 'px';
-  ring.style.top = ry + 'px';
-  requestAnimationFrame(loop);
-})();
-document.addEventListener('mouseover', function(e) {
-  var t = e.target.closest('button,.card,.switch,input,.scratch-wrap,.photo-frame,.musicBtn');
-  ring.style.width = t ? '62px' : '42px';
-  ring.style.height = t ? '62px' : '42px';
-  ring.style.borderColor = t ? 'rgba(255,26,110,.9)' : 'rgba(255,255,255,.5)';
-});
-
-/* ---- hearts ---- */
-var cv = document.getElementById('hearts'), ctx = cv.getContext('2d');
-var W, H, parts = [];
-function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
-size();
-window.addEventListener('resize', size);
-function mk(x, y, boost) {
-  return {
-    x: x || Math.random() * W,
-    y: y || H + 30,
-    s: (Math.random() * 10 + 7) * (boost ? 1.5 : 1),
-    vy: -(Math.random() * .7 + .28) * (boost ? 2.4 : 1),
-    vx: (Math.random() - .5) * (boost ? 3.4 : .55),
-    a: Math.random() * .55 + .22,
-    r: Math.random() * Math.PI,
-    vr: (Math.random() - .5) * .05,
-    hue: Math.random() * 60 + 320,
-    life: 1
-  };
-}
-for (var i = 0; i < 44; i++) { var p = mk(); p.y = Math.random() * H; parts.push(p); }
-function heart(c, x, y, s, rot, col, al) {
-  c.save();
-  c.translate(x, y);
-  c.rotate(rot);
-  c.scale(s / 16, s / 16);
-  c.globalAlpha = al;
-  c.beginPath();
-  c.moveTo(0, 4);
-  c.bezierCurveTo(0, -2, -9, -3, -9, -9);
-  c.bezierCurveTo(-9, -15, -3, -16, 0, -11);
-  c.bezierCurveTo(3, -16, 9, -15, 9, -9);
-  c.bezierCurveTo(9, -3, 0, -2, 0, 4);
-  c.closePath();
-  c.fillStyle = col;
-  c.shadowBlur = 18;
-  c.shadowColor = col;
-  c.fill();
-  c.restore();
-}
-function tick() {
-  ctx.clearRect(0, 0, W, H);
-  for (var i = 0; i < parts.length; i++) {
-    var p = parts[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    p.r += p.vr;
-    p.vy *= .999;
-    if (p.burst) { p.life -= .012; p.vy += .035; }
-    heart(ctx, p.x, p.y, p.s, p.r, 'hsl(' + p.hue + ' 95% 68%)', p.a * Math.max(p.life, 0));
-  }
-  parts = parts.filter(function(p) { return p.y > -60 && p.life > 0; });
-  while (parts.filter(function(p) { return !p.burst; }).length < 44) parts.push(mk());
-  requestAnimationFrame(tick);
-}
-tick();
-function burst(x, y, n) {
-  n = n || 40;
-  for (var i = 0; i < n; i++) {
-    var p = mk(x, y, true);
-    p.burst = true;
-    p.vy = (Math.random() - .75) * 7;
-    p.a = .9;
-    parts.push(p);
-  }
-}
-
-document.getElementById('enter').addEventListener('click', function(e) {
-  burst(e.clientX, e.clientY, 60);
-  document.getElementById('gate').classList.add('gone');
-  document.body.style.overflow = 'auto';
-  setTimeout(startType, 700);
-});
-document.body.style.overflow = 'hidden';
-
-var li = 0, ci = 0, del = false;
-function startType() {
-  var el = document.getElementById('typed');
-  (function t() {
-    var s = lines[li];
-    el.textContent = del ? s.slice(0, --ci) : s.slice(0, ++ci);
-    var d = del ? 38 : 78;
-    if (!del && ci === s.length) { d = 2100; del = true; }
-    else if (del && ci === 0) { del = false; li = (li + 1) % lines.length; d = 320; }
-    setTimeout(t, d);
-  })();
-}
-
-var io = new IntersectionObserver(function(es) {
-  for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) es[i].target.classList.add('in');
-}, {threshold: .18});
-var reveals = document.querySelectorAll('.reveal');
-for (var i = 0; i < reveals.length; i++) io.observe(reveals[i]);
-
-var photosWall = document.getElementById('photosWall');
-for (var i = 0; i < photos.length; i++) {
-  (function(i) {
-    var el = document.createElement('div');
-    el.className = 'photo-frame';
-    el.innerHTML = '<img src="' + photos[i].file + '" alt="我们的照片" loading="lazy" /><div class="photo-date">' + photos[i].date + '</div>';
-    el.addEventListener('click', function(ev) {
-      openLightbox(i);
-      burst(ev.clientX, ev.clientY, 20);
-    });
-    photosWall.appendChild(el);
-  })(i);
-}
-
-var lightbox = document.getElementById('lightbox');
-var lightboxImg = document.getElementById('lightboxImg');
-var lightboxIndex = 0;
-function openLightbox(i) {
-  lightboxIndex = i;
-  lightboxImg.src = photos[i].file;
-  lightbox.classList.add('show');
-}
-function closeLightbox() { lightbox.classList.remove('show'); }
-function navigateLightbox(dir) {
-  lightboxIndex = (lightboxIndex + dir + photos.length) % photos.length;
-  lightboxImg.src = photos[lightboxIndex].file;
-}
-lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
-document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-document.getElementById('lightbox-prev').addEventListener('click', function() { navigateLightbox(-1); });
-document.getElementById('lightbox-next').addEventListener('click', function() { navigateLightbox(1); });
-document.addEventListener('keydown', function(e) {
-  if (!lightbox.classList.contains('show')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') navigateLightbox(-1);
-  if (e.key === 'ArrowRight') navigateLightbox(1);
-});
-
-var dateInput = document.getElementById('startDate');
-dateInput.value = saved;
-dateInput.addEventListener('change', function() {
-  localStorage.setItem('lyw_start', dateInput.value);
-  toast('\u65f6\u95f4\u8f74\u5df2\u6821\u51c6 ❤️');
-});
-function pad(n) { return String(n).padStart(2, '0'); }
-setInterval(function() {
-  var st = new Date(dateInput.value + 'T00:00:00');
-  var ms = Date.now() - st.getTime();
-  if (isNaN(ms) || ms < 0) ms = 0;
-  var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-  document.getElementById('d').textContent = d;
-  document.getElementById('h').textContent = pad(h);
-  document.getElementById('m').textContent = pad(m);
-  document.getElementById('s').textContent = pad(s);
-  document.getElementById('k').textContent = (d * 8).toLocaleString();
-}, 250);
-
-var deck = document.getElementById('deck');
-for (var i = 0; i < cards.length; i++) {
-  (function(i) {
-    var el = document.createElement('div');
-    el.className = 'card';
-    el.innerHTML = '<div class="inner"><div class="face front"><div class="q">' + cards[i].q + '</div><div class="t">' + cards[i].t + '</div></div><div class="face back">' + cards[i].m + '</div></div>';
-    el.addEventListener('click', function(ev) {
-      el.classList.toggle('flip');
-      if (el.classList.contains('flip')) burst(ev.clientX, ev.clientY, 16);
-    });
-    deck.appendChild(el);
-  })(i);
-}
-
-var sc = document.getElementById('scratch'), sx = sc.getContext('2d');
-function initScratch() {
-  var r = sc.parentElement.getBoundingClientRect();
-  sc.width = r.width;
-  sc.height = r.height;
-  var g = sx.createLinearGradient(0, 0, r.width, r.height);
-  g.addColorStop(0, '#2a1633');
-  g.addColorStop(.5, '#3d1d3f');
-  g.addColorStop(1, '#1c1026');
-  sx.globalCompositeOperation = 'source-over';
-  sx.fillStyle = g;
-  sx.fillRect(0, 0, r.width, r.height);
-  sx.fillStyle = 'rgba(255,95,158,.65)';
-  sx.font = '600 16px "PingFang SC","Microsoft YaHei",sans-serif';
-  sx.textAlign = 'center';
-  sx.fillText('\u7528 \u529b \u522e \u5f00 \u6211', r.width / 2, r.height / 2 - 8);
-  sx.font = '400 12px "PingFang SC",sans-serif';
-  sx.fillStyle = 'rgba(255,255,255,.35)';
-  sx.fillText('\uff08\u8fd9\u53e5\u8bdd\u672c\u8eab\u5c31\u6709\u70b9\u95ee\u9898\uff09', r.width / 2, r.height / 2 + 20);
-  sx.globalCompositeOperation = 'destination-out';
-}
-initScratch();
-window.addEventListener('resize', function() { if (!sc.dataset.done) initScratch(); });
-var drawing = false;
-function pos(e) {
-  var r = sc.getBoundingClientRect();
-  var p = e.touches ? e.touches[0] : e;
-  return [p.clientX - r.left, p.clientY - r.top];
-}
-function scratchAt(e) {
-  var xy = pos(e);
-  sx.beginPath();
-  sx.arc(xy[0], xy[1], 26, 0, 7);
-  sx.fill();
-  if (Math.random() < .25) burst(e.touches ? e.touches[0].clientX : e.clientX, e.touches ? e.touches[0].clientY : e.clientY, 2);
-}
-function check() {
-  var d = sx.getImageData(0, 0, sc.width, sc.height).data;
-  var c = 0;
-  for (var i = 3; i < d.length; i += 40) if (d[i] < 40) c++;
-  if (c / (d.length / 40) > .65 && !sc.dataset.done) {
-    sc.dataset.done = 1;
-    sc.style.transition = 'opacity .8s';
-    sc.style.opacity = 0;
-    toast('\u770b\u5427\uff0c\u4f60\u4e5f\u4e0d\u662f\u4ec0\u4e48\u6b63\u7ecf\u4eba \ud83d\ude0f');
-    var r = sc.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height / 2, 70);
-  }
-}
-sc.addEventListener('mousedown', function(e) { drawing = true; scratchAt(e); });
-sc.addEventListener('touchstart', function(e) { drawing = true; scratchAt(e); e.preventDefault(); }, {passive: false});
-sc.addEventListener('mousemove', function(e) { if (drawing) scratchAt(e); });
-sc.addEventListener('touchmove', function(e) { if (drawing) { scratchAt(e); e.preventDefault(); } }, {passive: false});
-sc.addEventListener('mouseup', function() { if (drawing) { drawing = false; check(); } });
-sc.addEventListener('touchend', function() { if (drawing) { drawing = false; check(); } });
-sc.addEventListener('mouseleave', function() { if (drawing) { drawing = false; check(); } });
-
-var box = document.getElementById('hotbox');
-function paint(arr) {
-  box.innerHTML = '';
-  for (var i = 0; i < arr.length; i++) {
-    (function(i) {
-      var el = document.createElement('div');
-      el.className = 'line';
-      el.innerHTML = arr[i];
-      box.appendChild(el);
-      setTimeout(function() { el.classList.add('show'); }, 90 * i + 60);
-    })(i);
-  }
-}
-paint(soft);
-var sw = document.getElementById('sw'), swtxt = document.getElementById('swtxt');
-sw.addEventListener('click', function(e) {
-  var on = sw.classList.toggle('on');
-  document.body.classList.toggle('hot', on);
-  swtxt.textContent = on ? '\u76ee\u524d\uff1a\u8138\u7ea2\u5fc3\u8df3\u6a21\u5f0f 🔥' : '\u76ee\u524d\uff1a\u6b63\u4eba\u541b\u5b50\u6a21\u5f0f';
-  paint(on ? hot : soft);
-  if (on) {
-    burst(e.clientX, e.clientY, 50);
-    toast('\u8fd9\u5c31\u53d7\u4e0d\u4e86\u4e86\uff1f\u540e\u9762\u8fd8\u6709\u5462\u3002');
-  }
-});
-
-var slot = document.getElementById('slot');
-document.getElementById('roll').addEventListener('click', function(e) {
-  slot.classList.add('rolling');
-  var n = 0;
-  var iv = setInterval(function() {
-    slot.innerHTML = fates[Math.floor(Math.random() * fates.length)];
-    if (++n > 13) {
-      clearInterval(iv);
-      slot.classList.remove('rolling');
-      burst(e.clientX, e.clientY, 36);
-    }
-  }, 70);
-});
-
-var toastEl = document.getElementById('toast');
-var tt;
-function toast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  clearTimeout(tt);
-  tt = setTimeout(function() { toastEl.classList.remove('show'); }, 2600);
-}
-document.getElementById('yes').addEventListener('click', function(e) {
-  for (var i = 0; i < 7; i++) setTimeout(function() { burst(Math.random() * innerWidth, innerHeight * .75, 34); }, i * 140);
-  toast('\u6210\u4ea4\u3002\u8fd9\u8f88\u5b50\u9000\u8d27\u7a97\u53e3\u5df2\u5173\u95ed ❤️');
-});
-var noBtn = document.getElementById('no');
-var dodge = 0;
-function run() {
-  dodge++;
-  if (dodge > 5) {
-    noBtn.textContent = '\u4e0d\uff0c\u6211\u6c38\u4e0d\u670d\u8f93\uff01\ud83d\ude14';
-    noBtn.style.transform = 'none';
-    return;
-  }
-  noBtn.style.transform = 'translate(' + (Math.random() - .5) * 260 + 'px,' + (Math.random() - .5) * 110 + 'px) rotate(' + (Math.random() - .5) * 22 + 'deg)';
-}
-noBtn.addEventListener('mouseenter', run);
-noBtn.addEventListener('click', function() { run(); toast('\u8fd9\u4e2a\u9009\u9879\u662f\u88c5\u9970\u7528\u7684 \ud83d\ude0f'); });
-
-var hold;
-document.querySelector('.name').addEventListener('mousedown', function() {
-  hold = setTimeout(function() {
-    toast('\u5f69\u86cb\uff1a\u6211\u628a\u4f60\u7684\u540d\u5b57\u5199\u8fdb\u4e86\u6807\u9898\u680f\uff0c\u6bcf\u5929\u90fd\u80fd\u770b\u89c1\u3002');
-    document.title = '\u5218\u96c5\u96ef ❤️ \u6211\u60f3\u4f60\u4e86';
-    for (var i = 0; i < 5; i++) setTimeout(function() { burst(innerWidth / 2, innerHeight / 2, 50); }, i * 160);
-  }, 1200);
-});
-document.querySelector('.name').addEventListener('mouseup', function() { clearTimeout(hold); });
-document.querySelector('.name').addEventListener('mouseleave', function() { clearTimeout(hold); });
-</script>
+<!-- 脚本按依赖顺序加载：数据 → 主题 → 主逻辑 -->
+<script src="js/data.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
