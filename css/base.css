@@ -758,7 +758,7 @@ body.hot .line b { color: var(--accent-2); }
 }
 #rewardInput:focus { outline: none; border-color: var(--accent); }
 .wish-reward-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.wish-reward-actions .btn { margin: 0; padding: 12px 26px; font-size: 13px; }
+.wish-reward-actions .btn { margin: 0; padding: 12px 26px; font-size: 13px; flex: 1 1 0; min-width: 0; }
 .wish-stats {
   margin-top: 22px; font-size: 13px; letter-spacing: 0.12em; opacity: 0.7;
 }

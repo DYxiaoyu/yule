@@ -262,6 +262,7 @@
   /* ================= 5.5 顶部滚动进度条 ================= */
   var sb = $("scrollbar");
   function updateScrollbar() {
+    if (!sb) return;
     var h = document.documentElement.scrollHeight - innerHeight;
     var p = h > 0 ? (window.scrollY || document.documentElement.scrollTop) / h : 0;
     sb.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
@@ -311,7 +312,9 @@
   var SPEC_BARS = 26;
   var specLevel = [], specSeed = [], specCtx = null, specW = 308, specH = 34;
   var specRAF = 0, specT0 = 0, specColor = "#ff5f9e";
-  for (var sb = 0; sb < SPEC_BARS; sb++) { specLevel.push(0); specSeed.push(Math.random() * 6.283); }
+  /* 别叫 sb：上面滚动进度条那个 sb 在同一个闭包里，`var` 会互相覆盖，
+     结果就是滚动时 sb.style 报错、顶部进度条永远不动 */
+  for (var bi = 0; bi < SPEC_BARS; bi++) { specLevel.push(0); specSeed.push(Math.random() * 6.283); }
 
   function setupSpectrum() {
     var dpr = Math.min(2, window.devicePixelRatio || 1);
