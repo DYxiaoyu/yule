@@ -36,6 +36,11 @@
 
   /* 不透明卡面底色：翻牌卡背面必须完全不透，否则会透出正面的字 */
   --panel: #1b0726;
+  --panel-2: #240a33;                       /* 卡面二级色（刮刮卡正面、弹窗） */
+  --glass: rgba(21, 5, 31, 0.82);           /* 玻璃拟态底（播放器 / 胶囊按钮） */
+  --glass-strong: rgba(29, 7, 41, 0.94);
+  --edge: rgba(255, 255, 255, 0.1);         /* 顶部内高光 */
+  --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.55);
 
   --grad-name: linear-gradient(
     105deg, #fff 0%, #ffd1e3 22%, #ff5f9e 45%, #e040fb 68%, #ffd1e3 85%, #fff 100%
@@ -88,6 +93,11 @@
 
   /* 不透明卡面底色：翻牌卡背面必须完全不透，否则会透出正面的字 */
   --panel: #100a16;
+  --panel-2: #17101f;
+  --glass: rgba(10, 7, 16, 0.84);
+  --glass-strong: rgba(18, 11, 24, 0.94);
+  --edge: rgba(255, 255, 255, 0.07);
+  --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.62);
 
   /* 渐变 */
   --grad-name: linear-gradient(

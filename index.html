@@ -7,6 +7,10 @@
 <meta name="description" content="一封写给你的、只属于两个人的页面。" />
 <meta property="og:title" content="致刘雅雯 · 一封不太正经的情书" />
 <meta property="og:description" content="只属于两个人的页面，建议戴上耳机打开。" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="photos/photo01.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#15051f" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8efd4'/%3E%3Cstop offset='0.45' stop-color='%23d4af37'/%3E%3Cstop offset='1' stop-color='%238a6d1f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%230a0710'/%3E%3Cpath d='M32 50 C15 40 8 27 18 20.5 C25.5 15.5 32 23 32 25 C32 23 38.5 15.5 46 20.5 C56 27 49 40 32 50 Z' fill='url(%23gold)'/%3E%3C/svg%3E" />
 <!-- 字体：走自托管镜像（不经 Google），带完整系统兜底 -->
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" />
@@ -43,26 +47,33 @@
 </div>
 
 <!-- ===== 音乐播放器 ===== -->
-<div id="musicPlayer">
+<div id="musicPlayer" role="group" aria-label="音乐播放器">
   <div class="mp-top">
-    <div class="mp-icon" id="mpIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+    <div class="mp-art" id="mpIcon" title="播放 / 暂停">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </div>
     <div class="mp-info">
       <div class="mp-title" id="mpTitle">选择一首歌</div>
       <div class="mp-artist" id="mpArtist">为这个夜晚加点氛围</div>
     </div>
-    <button class="mp-mini" id="mpMini" title="收起播放器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button class="mp-mini" id="mpMini" title="收起播放器" aria-label="收起播放器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
   </div>
   <canvas class="mp-spectrum" id="mpSpec" width="308" height="34" aria-hidden="true"></canvas>
-  <div class="mp-controls">
-    <button class="mp-btn" id="mpPrev" title="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
-    <button class="mp-btn mp-play" id="mpPlay" title="播放 / 暂停"><svg viewBox="0 0 24 24" id="playIcon" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-    <button class="mp-btn" id="mpNext" title="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+  <div class="mp-progress" id="mpProgress" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
     <div class="mp-bar"><i id="mpBar"></i></div>
+  </div>
+  <div class="mp-controls">
+    <button class="mp-btn" id="mpPrev" title="上一首" aria-label="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+    <button class="mp-btn mp-play" id="mpPlay" title="播放 / 暂停" aria-label="播放 / 暂停"><svg viewBox="0 0 24 24" id="playIcon" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="mp-btn" id="mpNext" title="下一首" aria-label="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
     <div class="mp-time" id="mpTime">0:00 / 0:00</div>
   </div>
-  <div class="mp-note">收起后点右下角音符找回 · 右上角喇叭可静音</div>
 </div>
-<button id="musicToggle" title="显示播放器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></button>
+<button id="musicToggle" class="mini-pill" type="button" aria-label="打开音乐播放器" title="打开音乐播放器">
+  <svg class="pill-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+  <span class="pill-text">音乐</span>
+  <span class="pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
 <audio id="audioPlayer" preload="none"></audio>
 
 <!-- ===== 入场门 ===== -->
@@ -79,7 +90,7 @@
     <div class="hi">FOR THE ONE &amp; ONLY</div>
     <div class="name-wrap"><div class="name"><span>刘</span><span>雅</span><span>雯</span></div></div>
     <div class="heroline"><span id="typed"></span><span class="cursorbar"></span></div>
-    <div class="scrolldown">往下滑</div>
+    <div class="scrolldown" id="scrollHint">往下滑</div>
     <div class="scroll-cue" id="scrollCue" aria-hidden="true">
       <span>往下滑</span><span class="cue-arrow">▼</span><span>后面还有更多彩蛋</span>
     </div>
@@ -92,18 +103,18 @@
       <h2 class="h2">这一年，每一个瞬间都想记住</h2>
       <p class="sub">有些照片不用修，你站在那里就够了。<br>当然，修了更好看——但我更喜欢原图里的你。</p>
       <div class="photos-wall" id="photosWall">
-        <figure class="photo-frame" data-date="2025.08.27"><img src="photos/photo01.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo02.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo03.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo04.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2025.10.28"><img src="photos/photo05.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2025.12.14"><img src="photos/photo06.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2026.01.10"><img src="photos/photo07.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2026.03.31"><img src="photos/photo08.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2026.04.28"><img src="photos/photo09.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2026.08.06"><img src="photos/photo10.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2026.10.28"><img src="photos/photo11.jpg" alt="我们的照片" loading="lazy" /></figure>
-        <figure class="photo-frame" data-date="2026.10.28"><img src="photos/photo12.jpg" alt="我们的照片" loading="lazy" /></figure>
+        <figure class="photo-frame" data-date="2025.08.27"><img src="photos/photo01.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2025.08.27</figcaption></figure>
+        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo02.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2025.08.28</figcaption></figure>
+        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo03.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2025.08.28</figcaption></figure>
+        <figure class="photo-frame" data-date="2025.08.28"><img src="photos/photo04.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2025.08.28</figcaption></figure>
+        <figure class="photo-frame" data-date="2025.10.28"><img src="photos/photo05.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2025.10.28</figcaption></figure>
+        <figure class="photo-frame" data-date="2025.12.14"><img src="photos/photo06.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2025.12.14</figcaption></figure>
+        <figure class="photo-frame" data-date="2026.01.10"><img src="photos/photo07.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2026.01.10</figcaption></figure>
+        <figure class="photo-frame" data-date="2026.03.31"><img src="photos/photo08.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2026.03.31</figcaption></figure>
+        <figure class="photo-frame" data-date="2026.04.28"><img src="photos/photo09.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2026.04.28</figcaption></figure>
+        <figure class="photo-frame" data-date="2026.08.06"><img src="photos/photo10.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2026.08.06</figcaption></figure>
+        <figure class="photo-frame" data-date="2026.10.28"><img src="photos/photo11.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2026.10.28</figcaption></figure>
+        <figure class="photo-frame" data-date="2026.10.28"><img src="photos/photo12.jpg" alt="我们的照片" loading="lazy" /><figcaption class="photo-date">2026.10.28</figcaption></figure>
       </div>
       <div class="photo-hint">点击图片可以放大看（有些细节我只在放大时才敢看）</div>
     </div>
@@ -136,12 +147,15 @@
     <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
       <div class="tag">scratch me</div>
       <h2 class="h2">刮开这张，别脸红</h2>
-      <p class="sub">用手指（或鼠标）用力一点，我喜欢用力一点。<br>刮开约 4 成就自动揭晓，一次刮个够。</p>
+      <p class="sub">十二张，横着滑着挑。<br>抽一张出来，刮开三成就自动揭晓——别客气。</p>
       <div class="sc-stack" id="scStack">
         <div class="sc-track" id="scTrack"></div>
       </div>
-      <button class="sc-again" id="scAgain">← 换一张</button>
-      <div class="sc-indicator" id="scInd">点一张卡片，把它抽出来刮开</div>
+      <div class="sc-foot">
+        <div class="sc-dots" id="scDots" aria-hidden="true"></div>
+        <div class="sc-indicator" id="scInd">点一张卡片，把它抽出来刮开</div>
+        <button class="sc-again" id="scAgain">← 换一张</button>
+      </div>
       <div class="hint" id="scHint">刮开之前，别让好奇心咬你。</div>
     </div>
   </section>
@@ -152,7 +166,7 @@
       <div class="tag">warning · 18+</div>
       <h2 class="h2">要不要，把火调大一点？</h2>
       <p class="sub">左边是我在朋友面前说的。<br>右边是我只对你说的。</p>
-      <div class="switchbar"><div class="switch" id="sw" role="switch" aria-checked="false"></div><span id="swtxt">目前：正人君子模式</span></div>
+      <div class="switchbar"><div class="switch" id="sw" role="switch" tabindex="0" aria-checked="false" aria-label="切换正人君子 / 脸红心跳模式"></div><span id="swtxt">目前：正人君子模式</span></div>
       <div class="hotbox" id="hotbox"></div>
     </div>
   </section>
@@ -194,7 +208,18 @@
   <!-- ===== 终章 ===== -->
   <section id="final">
     <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
-      <div class="bigheart">❤️</div>
+      <div class="bigheart" aria-hidden="true">
+        <svg viewBox="0 0 32 29">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--accent-2)" />
+              <stop offset="0.45" stop-color="var(--accent)" />
+              <stop offset="1" stop-color="var(--accent-3)" />
+            </linearGradient>
+          </defs>
+          <path d="M16 28.6S0 18.4 0 9.5C0 4.3 4.2 0 9.5 0 12.3 0 14.9 1.3 16 3.5 17.1 1.3 19.7 0 22.5 0 27.8 0 32 4.3 32 9.5c0 8.9-16 19.1-16 19.1z" fill="url(#heartGrad)" />
+        </svg>
+      </div>
       <h2 class="h2" style="margin-top:22px">刘雅雯，正式点说几句</h2>
       <p class="vow">
         我们认识好久好久了，久到我已经忘了没有你的日子是怎么过的。<br>

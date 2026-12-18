@@ -44,7 +44,7 @@
       kind: "heart",
       x: x !== undefined ? x : Math.random() * W,
       y: y !== undefined ? y : H + 26,
-      s: (Math.random() * 9 + 6) * (boost ? 1.5 : 1),
+      s: (Math.random() * 9 + 6) * (boost ? 1.25 : 1),
       vy: -(Math.random() * 0.6 + 0.25) * (boost ? 2.2 : 1),
       vx: (Math.random() - 0.5) * (boost ? 3.2 : 0.5),
       a: Math.random() * 0.5 + 0.2,
@@ -110,7 +110,8 @@
     c.bezierCurveTo(9, -3, 0, -2, 0, 4);
     c.closePath();
     c.fillStyle = col;
-    c.shadowBlur = 16;
+    /* 每颗心都带 16px 阴影，几十颗叠在一起就糊成一团雾；按尺寸收紧 */
+    c.shadowBlur = Math.min(9, s * 0.8);
     c.shadowColor = col;
     c.fill();
     c.restore();
@@ -173,16 +174,18 @@
     parts = parts.filter(function (p) { return p.y > -60 && p.life > 0; });
     var ambient = parts.filter(function (p) { return p.kind !== "spark" && !p.burst; }).length;
     while (ambient < 26) { var n = mkHeart(); n.y = Math.random() * H; parts.push(n); ambient++; }
-    requestAnimationFrame(tick);
+    /* 减少动态偏好下只画一帧，不再常驻跑动画 */
+    if (!reducedMotion) requestAnimationFrame(tick);
   }
   tick();
 
-  function burst(x, y, n) {
+  function burst(x, y, n, spread) {
     n = n || 36;
     for (var i = 0; i < n; i++) {
       var p = mkHeart(x, y, true);
+      if (spread) p.x += (Math.random() - 0.5) * spread;
       p.vy = (Math.random() - 0.75) * 6.5;
-      p.a = 0.9;
+      p.a = 0.78;
       parts.push(p);
     }
   }
@@ -217,13 +220,17 @@
   function unlock(e) {
     gate.classList.add("gone");
     document.body.classList.remove("locked");
-    burst(e && e.clientX ? e.clientX : innerWidth / 2, e && e.clientY ? e.clientY : innerHeight / 2, 60);
+    /* 门口的礼花改成横向散开的一小把：原来 60 颗全堆在中间，
+       正好糊在名字和打字机上，看起来像一团脏雾 */
+    burst(e && e.clientX ? e.clientX : innerWidth / 2, innerHeight * 0.42, 24, innerWidth * 0.5);
     setTimeout(startType, 700);
     toast("欢迎回家。接下来的内容，只属于你们。");
-    /* 进门后的下滑引导提示（停留几秒后自动淡出） */
-    var cue = $("scrollCue");
-    cue.classList.add("show");
-    setTimeout(function () { cue.classList.remove("show"); }, 7000);
+    /* 下滑引导：等欢迎语先说完再出现，两个居中的提示不同时抢镜 */
+    var cue = $("scrollCue"), hint = $("scrollHint");
+    if (hint) hint.classList.add("hide");
+    /* 等"欢迎回家"的 toast 淡下去再出现，两条提示别同时抢镜 */
+    setTimeout(function () { cue.classList.add("show"); }, 2600);
+    setTimeout(function () { cue.classList.remove("show"); }, 9000);
   }
   $("gateEnter").addEventListener("click", function (e) { unlock(e); });
 
@@ -278,91 +285,189 @@
     toast(e.detail.theme === "gold" ? "金色剧场 · 已切换" : "玫瑰梦境 · 已切换");
   });
 
-  /* ================= 7. 音乐播放器 ================= */
+    /* ================= 7. 音乐播放器 ================= */
   var audio = $("audioPlayer");
+  var playerEl = $("musicPlayer"), pillEl = $("musicToggle");
   var curTrack = 0, isPlaying = false;
   var mpTitle = $("mpTitle"), mpArtist = $("mpArtist"), mpBar = $("mpBar");
-  var mpTime = $("mpTime"), mpSpec = $("mpSpec");
-  var audioCtx = null, analyser = null, freqData = null, specOK = false;
+  var mpTime = $("mpTime"), mpSpec = $("mpSpec"), mpProgress = $("mpProgress");
 
-  function initSpectrum() {
-    if (audioCtx) return;
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AC();
-      var src = audioCtx.createMediaElementSource(audio);
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 64;
-      src.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      freqData = new Uint8Array(analyser.frequencyBinCount);
-      specOK = true;
-    } catch (e) {
-      /* 外链音源不允许跨域分析时静默降级：隐藏频谱 */
-      specOK = false;
-      mpSpec.style.display = "none";
-    }
+  function fmtTime(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    return Math.floor(s / 60) + ":" + pad(Math.floor(s % 60));
   }
-  function drawSpectrum() {
-    if (!specOK || !isPlaying) return;
-    analyser.getByteFrequencyData(freqData);
-    var c = mpSpec.getContext("2d");
-    var cw = mpSpec.width, ch = mpSpec.height;
-    c.clearRect(0, 0, cw, ch);
-    var bars = 26, bw = cw / bars;
-    var col = Theme.cssVar("--accent");
-    for (var i = 0; i < bars; i++) {
-      var v = freqData[i] / 255;
-      var bh = Math.max(2, v * ch * 0.9);
-      c.globalAlpha = 0.28 + v * 0.6;
-      c.fillStyle = col;
-      c.fillRect(i * bw + bw * 0.22, ch - bh, bw * 0.56, bh);
+  function setPlayState(playing) {
+    isPlaying = playing;
+    $("playIcon").innerHTML = playing
+      ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />'
+      : '<path d="M8 5v14l11-7z" />';
+    pillEl.classList.toggle("playing", playing);
+  }
+
+  /* 频谱：刻意不接 WebAudio。
+     外链音源（music.163.com）不带 CORS 头，一旦用 createMediaElementSource 去取
+     分析数据，浏览器会把这个 <audio> 的输出直接静音——就是"点了播放却没声音"的
+     经典坑。这里改用跟随播放状态的合成波形，观感一致，也不影响真正出声。 */
+  var SPEC_BARS = 26;
+  var specLevel = [], specSeed = [], specCtx = null, specW = 308, specH = 34;
+  var specRAF = 0, specT0 = 0, specColor = "#ff5f9e";
+  for (var sb = 0; sb < SPEC_BARS; sb++) { specLevel.push(0); specSeed.push(Math.random() * 6.283); }
+
+  function setupSpectrum() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    specW = mpSpec.clientWidth || 308;
+    specH = 34;
+    mpSpec.width = Math.round(specW * dpr);
+    mpSpec.height = Math.round(specH * dpr);
+    specCtx = mpSpec.getContext("2d");
+    specCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function refreshSpecColor() { specColor = Theme.cssVar("--accent") || "#ff5f9e"; }
+  setupSpectrum();
+  refreshSpecColor();
+  window.addEventListener("resize", function () { setupSpectrum(); drawSpectrum(specT0 || 0); });
+
+  function drawSpectrum(ts) {
+    if (!specCtx) setupSpectrum();
+    if (!specT0) specT0 = ts;
+    var t = (ts - specT0) / 1000;
+    var c = specCtx, w = specW, h = specH;
+    c.clearRect(0, 0, w, h);
+    var bw = w / SPEC_BARS;
+    for (var i = 0; i < SPEC_BARS; i++) {
+      /* 暂停时画一条连续细线：短柱子加圆角会变成一排小圆点，看着像虚线占位，很廉价 */
+      var barW = isPlaying ? Math.min(bw * 0.56, 6) : bw + 0.5;
+      var bh, alpha, x, y;
+      if (isPlaying) {
+        var target =
+          0.14 +
+          Math.abs(Math.sin(t * 2.1 + specSeed[i])) * 0.5 +
+          Math.abs(Math.sin(t * 5.7 + specSeed[i] * 1.7)) * 0.3;
+        specLevel[i] += (target - specLevel[i]) * 0.16;
+        bh = Math.max(3, specLevel[i] * h * 0.92);
+        alpha = 0.3 + specLevel[i] * 0.6;
+      } else {
+        specLevel[i] += (0.06 - specLevel[i]) * 0.12;
+        bh = 2.5;
+        alpha = 0.2;
+      }
+      x = i * bw + (bw - barW) / 2;
+      y = h - bh;
+      c.globalAlpha = alpha;
+      c.fillStyle = specColor;
+      c.beginPath();
+      if (!isPlaying) c.rect(x, y, barW, bh);
+      else if (c.roundRect) c.roundRect(x, y, barW, bh, barW / 2);
+      else c.rect(x, y, barW, bh);
+      c.fill();
     }
     c.globalAlpha = 1;
-    requestAnimationFrame(drawSpectrum);
   }
+  function specLoop(ts) {
+    drawSpectrum(ts);
+    specRAF = requestAnimationFrame(specLoop);
+  }
+  function startSpec() { if (!specRAF) specRAF = requestAnimationFrame(specLoop); }
+  function stopSpec() {
+    if (specRAF) { cancelAnimationFrame(specRAF); specRAF = 0; }
+    drawSpectrum(specT0 || 0);
+  }
+  document.addEventListener("yule:themechange", refreshSpecColor);
 
-  function loadTrack(i) {
+  function loadTrack(i, autoplay) {
     curTrack = (i + playlist.length) % playlist.length;
-    audio.src = playlist[curTrack].url;
-    mpTitle.textContent = playlist[curTrack].title;
-    mpArtist.textContent = playlist[curTrack].artist;
-    if (isPlaying) audio.play().catch(function () {});
-  }
-  function togglePlay() {
-    initSpectrum();
-    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
-    if (!audio.src) loadTrack(0);
-    if (isPlaying) {
-      audio.pause(); isPlaying = false;
-      $("playIcon").innerHTML = '<path d="M8 5v14l11-7z" />';
-    } else {
-      audio.volume = 0.5;
-      audio.play().then(function () {
-        isPlaying = true;
-        $("playIcon").innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />';
-        drawSpectrum();
-      }).catch(function () {
+    var tr = playlist[curTrack];
+    audio.src = tr.url;
+    mpTitle.textContent = tr.title;
+    mpArtist.textContent = tr.artist;
+    mpBar.style.width = "0%";
+    mpTime.textContent = "0:00 / 0:00";
+    mpProgress.setAttribute("aria-valuenow", "0");
+    if (autoplay) {
+      audio.play().catch(function () {
+        setPlayState(false); stopSpec();
         toast("这首可能失效了，去 js/data.js 的 playlist 换一首。");
       });
     }
   }
+  function togglePlay() {
+    if (!audio.src) { loadTrack(0, true); return; }
+    if (isPlaying) {
+      audio.pause();
+    } else {
+      audio.volume = 0.5;
+      audio.play().catch(function () {
+        setPlayState(false); stopSpec();
+        toast("这首可能失效了，去 js/data.js 的 playlist 换一首。");
+      });
+    }
+  }
+
   $("mpIcon").addEventListener("click", togglePlay);
   $("mpPlay").addEventListener("click", togglePlay);
-  $("mpPrev").addEventListener("click", function () { loadTrack(curTrack - 1); if (isPlaying) audio.play().catch(function () {}); });
-  $("mpNext").addEventListener("click", function () { loadTrack(curTrack + 1); if (isPlaying) audio.play().catch(function () {}); });
-  $("mpMini").addEventListener("click", function () { $("musicPlayer").classList.add("hidden"); });
-  $("musicToggle").addEventListener("click", function () { $("musicPlayer").classList.remove("hidden"); });
+  $("mpPrev").addEventListener("click", function () { loadTrack(curTrack - 1, isPlaying); });
+  $("mpNext").addEventListener("click", function () { loadTrack(curTrack + 1, isPlaying); });
+
+  /* 收起 / 展开：收起后由右下角胶囊"音乐"找回 */
+  var collapseHintShown = false;
+  function collapsePlayer(silent) {
+    playerEl.classList.add("hidden");
+    if (!silent && !collapseHintShown) {
+      collapseHintShown = true;
+      toast("播放器收到右下角了，点那个「音乐」就回来。");
+    }
+  }
+  function expandPlayer() { playerEl.classList.remove("hidden"); }
+  $("mpMini").addEventListener("click", function () { collapsePlayer(false); });
+  pillEl.addEventListener("click", expandPlayer);
+  /* 小屏播放器会挡住正文：默认收起，只留胶囊 */
+  if (innerWidth < 1000) collapsePlayer(true);
+
+  /* 播放状态以 <audio> 事件为准，避免图标与实际声音不一致 */
+  audio.addEventListener("play", function () { setPlayState(true); startSpec(); });
+  audio.addEventListener("pause", function () { setPlayState(false); stopSpec(); });
   audio.addEventListener("timeupdate", function () {
     if (audio.duration) {
-      mpBar.style.width = (audio.currentTime / audio.duration * 100) + "%";
-      mpTime.textContent = Math.floor(audio.currentTime / 60) + ":" + pad(Math.floor(audio.currentTime % 60)) + " / " + Math.floor(audio.duration / 60) + ":" + pad(Math.floor(audio.duration % 60));
+      var p = audio.currentTime / audio.duration;
+      mpBar.style.width = (p * 100) + "%";
+      mpTime.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
+      mpProgress.setAttribute("aria-valuenow", String(Math.round(p * 100)));
     }
   });
-  audio.addEventListener("ended", function () { loadTrack(curTrack + 1); audio.play().catch(function () {}); });
+  audio.addEventListener("ended", function () { loadTrack(curTrack + 1, true); });
   audio.addEventListener("error", function () {
-    if (isPlaying) { isPlaying = false; $("playIcon").innerHTML = '<path d="M8 5v14l11-7z" />'; }
+    setPlayState(false); stopSpec();
   });
+
+  /* 进度条：点击 / 拖动跳转，键盘左右键 ±5 秒 */
+  var seeking = false;
+  function seekTo(e) {
+    if (!audio.duration) return;
+    var r = mpProgress.getBoundingClientRect();
+    if (!r.width) return;
+    var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    var ratio = Math.min(1, Math.max(0, x / r.width));
+    audio.currentTime = ratio * audio.duration;
+    mpBar.style.width = (ratio * 100) + "%";
+    mpTime.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
+  }
+  mpProgress.addEventListener("pointerdown", function (e) {
+    seeking = true;
+    try { mpProgress.setPointerCapture(e.pointerId); } catch (err) {}
+    seekTo(e);
+  });
+  mpProgress.addEventListener("pointermove", function (e) { if (seeking) seekTo(e); });
+  mpProgress.addEventListener("pointerup", function () { seeking = false; });
+  mpProgress.addEventListener("pointercancel", function () { seeking = false; });
+  mpProgress.addEventListener("keydown", function (e) {
+    if (!audio.duration) return;
+    if (e.key === "ArrowRight") { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
+  });
+
+  /* 初始就显示第一首，别让面板上挂着"选择一首歌" */
+  loadTrack(0, false);
+  drawSpectrum(0);
 
   /* 静音（右上角常驻） */
   var muteBtn = $("muteBtn"), muteIcon = $("muteIcon");
@@ -389,9 +494,18 @@
   function openLB(i) {
     lbIndex = (i + frames.length) % frames.length;
     var img = frames[lbIndex].querySelector("img");
-    lbImg.src = img.src;
     lbDate.textContent = frames[lbIndex].getAttribute("data-date") || "";
+    var rel = img.getAttribute("src");
     lb.classList.add("show");
+    if (lbImg.dataset.rel === rel) return;
+    lbImg.dataset.rel = rel;
+    /* 换图时先淡掉旧图，避免闪一下白框 */
+    lbImg.classList.add("switching");
+    var src = img.src;
+    var pre = new Image();
+    pre.onload = function () { lbImg.src = src; lbImg.classList.remove("switching"); };
+    pre.onerror = function () { lbImg.src = src; lbImg.classList.remove("switching"); };
+    pre.src = src;
   }
   function closeLB() { lb.classList.remove("show"); }
   function navLB(dir) {
@@ -409,6 +523,16 @@
   $("lbPrev").addEventListener("click", function () { navLB(-1); });
   $("lbNext").addEventListener("click", function () { navLB(1); });
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLB(); });
+  /* 大图里左右滑动切图（手机上不用去够那两个箭头） */
+  var lbDrag = null;
+  lb.addEventListener("pointerdown", function (e) { lbDrag = { x: e.clientX, y: e.clientY }; });
+  lb.addEventListener("pointerup", function (e) {
+    if (!lbDrag) return;
+    var dx = e.clientX - lbDrag.x, dy = e.clientY - lbDrag.y;
+    lbDrag = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) navLB(dx < 0 ? 1 : -1);
+  });
+  lb.addEventListener("pointercancel", function () { lbDrag = null; });
   document.addEventListener("keydown", function (e) {
     if (!lb.classList.contains("show")) return;
     if (e.key === "Escape") closeLB();
@@ -478,15 +602,28 @@
     });
   }
   renderMoments();
-  setInterval(renderMoments, 1000); /* 天数随秒更新 */
+
+  /* 天数只在跨天时变化：每分钟探一次，值真变了才重绘。
+     之前是 setInterval(renderMoments, 1000)，每秒重建整段 DOM、把圆环过渡也一起打断 */
+  var lastDay = null;
+  function dayTick() {
+    var m0 = moments.filter(function (m) { return m.name === "在一起"; })[0] || moments[0];
+    if (!m0) return;
+    var d = yearProgress(m0.date).days;
+    if (d !== lastDay) { lastDay = d; renderMoments(); renderKissStats(); }
+  }
+  dayTick();
+  setInterval(dayTick, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) dayTick(); });
 
   /* 添加纪念日弹窗（低调入口：＋ 添加纪念日） */
   var momentModal = $("momentModal");
-  function closeMomentModal() { momentModal.hidden = true; }
+  function closeMomentModal() { momentModal.hidden = true; document.body.classList.remove("modal-open"); }
   $("momentAddBtn").addEventListener("click", function () {
     $("momentName").value = "";
     $("momentDate").value = "";
     momentModal.hidden = false;
+    document.body.classList.add("modal-open");
     setTimeout(function () { $("momentName").focus(); }, 80);
   });
   $("momentAdd").addEventListener("click", function () {
@@ -500,22 +637,31 @@
   });
   $("momentCancel").addEventListener("click", closeMomentModal);
   momentModal.addEventListener("click", function (e) { if (e.target === momentModal) closeMomentModal(); });
-
-  /* 亲亲彩蛋：基于"在一起"纪念日估算 */
-  setInterval(function () {
-    var m0 = moments.filter(function (m) { return m.name === "在一起"; })[0] || moments[0];
-    if (m0) {
-      var days = yearProgress(m0.date).days;
-      $("kissStats").innerHTML = "* 按每天保底 8 个亲亲估算，已累计 <b>" + (days * 8).toLocaleString() + "</b> 个（欠的请尽快补上）";
+  /* Esc 关弹窗（顺手也把焦点还给"添加纪念日"，键盘用户不至于迷路） */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !momentModal.hidden) {
+      closeMomentModal();
+      $("momentAddBtn").focus();
     }
-  }, 1000);
+  });
+
+  /* 亲亲彩蛋：基于"在一起"纪念日估算（由 dayTick 调用，不再单独跑定时器） */
+  function renderKissStats() {
+    var m0 = moments.filter(function (m) { return m.name === "在一起"; })[0] || moments[0];
+    if (!m0) return;
+    var days = yearProgress(m0.date).days;
+    $("kissStats").innerHTML = "* 按每天保底 8 个亲亲估算，已累计 <b>" + (days * 8).toLocaleString() + "</b> 个（欠的请尽快补上）";
+  }
 
   /* ================= 10. 翻牌卡 ================= */
   var deck = $("deck");
   cards.forEach(function (c, i) {
     var el = document.createElement("div");
     el.className = "card";
-    el.innerHTML = '<div class="inner"><div class="face front"><div class="q">' + c.q + '</div><div class="t">' + c.t + '</div></div><div class="face back">' + c.m + '</div></div>';
+    /* 背面文案里的 <br> 只对"很宽的卡"成立：卡面一窄，那些断行就变成两行，
+       越折越挤。这里抹掉硬断行，让文字按卡宽自己排。 */
+    var backTxt = c.m.replace(/<br\s*\/?>/g, "");
+    el.innerHTML = '<div class="inner"><div class="face front"><div class="q">' + c.q + '</div><div class="t">' + c.t + '</div></div><div class="face back"><div class="back-t">' + backTxt + '</div></div></div>';
     el.addEventListener("click", function (e) {
       el.classList.toggle("flip");
       if (el.classList.contains("flip")) burst(e.clientX, e.clientY, 14);
@@ -528,8 +674,8 @@
   var scInd = $("scInd");
   var scStack = $("scStack");
   var scAgain = $("scAgain");
-  var SCRATCH_REVEAL = 0.42; /* 刮开阈值：刮掉约 4 成就自动揭晓 */
-  var SCRATCH_BRUSH = 30;    /* 刮笔半径 */
+  var SCRATCH_REVEAL = 0.3;  /* 刮开阈值：刮掉约三成就自动揭晓（之前 42% 太费劲） */
+  var SCRATCH_BRUSH = 34;    /* 刮笔半径 */
   var SCRATCH_N = scratchLines.length;
   var mode = "fan";          /* 'fan' 扇形待选 | 'picked' 已抽出一张 */
   var pickedIndex = 0;
@@ -554,12 +700,27 @@
     ctx.fillStyle = shine;
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = "rgba(10,6,16,0.72)";
-    ctx.font = '700 17px "Noto Serif SC","Songti SC",serif';
+    /* 字号跟着卡面走：小屏卡小，字不能糊成一团；大屏卡大，字也不能太小气 */
+    var fs = Math.min(27, Math.max(16, w * 0.046));
+    ctx.font = '700 ' + fs + 'px "Noto Serif SC","Songti SC",serif';
     ctx.textAlign = "center";
-    ctx.fillText("用 力 刮 开 我", w / 2, h / 2 - 4);
-    ctx.font = '400 11px "Noto Serif SC",serif';
-    ctx.fillStyle = "rgba(10,6,16,0.5)";
-    ctx.fillText("（这句话本身就有问题）", w / 2, h / 2 + 18);
+    ctx.fillText("用 力 刮 开 我", w / 2, h / 2 - fs * 0.18);
+    ctx.font = '400 ' + Math.min(13, Math.max(10, fs * 0.52)) + 'px "Noto Serif SC",serif';
+    ctx.fillStyle = "rgba(10,6,16,0.46)";
+    ctx.fillText("（这句话本身就有问题）", w / 2, h / 2 + fs * 0.95);
+    /* 虚线内框：和揭晓后的卡面呼应，刮完不会显得"换了张卡" */
+    ctx.strokeStyle = "rgba(10,6,16,0.16)";
+    ctx.lineWidth = 1;
+    if (ctx.setLineDash) ctx.setLineDash([5, 5]);
+    var pad = 15, r = 13;
+    ctx.beginPath();
+    ctx.moveTo(pad + r, pad);
+    ctx.lineTo(w - pad - r, pad); ctx.quadraticCurveTo(w - pad, pad, w - pad, pad + r);
+    ctx.lineTo(w - pad, h - pad - r); ctx.quadraticCurveTo(w - pad, h - pad, w - pad - r, h - pad);
+    ctx.lineTo(pad + r, h - pad); ctx.quadraticCurveTo(pad, h - pad, pad, h - pad - r);
+    ctx.lineTo(pad, pad + r); ctx.quadraticCurveTo(pad, pad, pad + r, pad);
+    ctx.closePath(); ctx.stroke();
+    if (ctx.setLineDash) ctx.setLineDash([]);
     ctx.globalCompositeOperation = "destination-out";
   }
 
@@ -623,8 +784,13 @@
       for (var i2 = 3; i2 < d.length; i2 += 40) if (d[i2] < 40) c++;
       if (c / (d.length / 40) > SCRATCH_REVEAL && !cv.dataset.done) {
         cv.dataset.done = 1;
-        cv.style.transition = "opacity 0.8s";
+        cv.style.transition = "opacity 0.7s";
         cv.style.opacity = 0;
+        /* 淡出后彻底移出渲染，避免残留的涂层笔画透出来变成"刮完还有字" */
+        setTimeout(function () {
+          if (cv.dataset.done && mode !== "fan") cv.style.display = "none";
+        }, 760);
+        syncDots(fanCur);
         toast("看吧，你也不是什么正经人 😏");
         var r = cv.getBoundingClientRect();
         burst(r.left + r.width / 2, r.top + r.height / 2, 60);
@@ -639,6 +805,21 @@
     cv.addEventListener("mouseleave", function () { if (drawing) { drawing = false; lastXY = null; check(); } });
     return { card: card, cv: cv, ctx: ctx, msg: msg, text: text };
   });
+
+  /* 卡组进度点：当前位置拉长成胶囊，刮开的换成强调色 */
+  var scDotsEl = $("scDots");
+  var dotEls = [];
+  for (var di = 0; di < SCRATCH_N; di++) {
+    var dot = document.createElement("i");
+    scDotsEl.appendChild(dot);
+    dotEls.push(dot);
+  }
+  function syncDots(active) {
+    dotEls.forEach(function (d, i) {
+      d.classList.toggle("on", i === active);
+      d.classList.toggle("done", !!scCards[i].cv.dataset.done);
+    });
+  }
 
   /* 封面流：中间一张完整可点，两侧斜插退远；左右滑动换一张 */
   var fanCur = 0;
@@ -668,16 +849,19 @@
         (d * 5).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
     });
     if (mode === "fan") {
-      scInd.textContent = "第 " + (fanCur + 1) + " / " + SCRATCH_N + " 张 · 左右滑动换一张，点中间那张抽出来刮";
+      scInd.textContent = "第 " + (fanCur + 1) + " / " + SCRATCH_N + " 张 · 左右滑动换一张";
+      syncDots(fanCur);
     }
   }
 
   function layoutFan() {
     scCards.forEach(function (s, i) {
       s.cv.style.display = "none";
-      s.msg.innerHTML = s.cv.dataset.done
-        ? "第 " + (i + 1) + " 张<br><span class='sc-done'>已 刮 开</span>"
-        : "第 " + (i + 1) + " 张<br>点开我";
+      s.msg.innerHTML =
+        '<span class="sc-idx">' + pad(i + 1) + '</span>' +
+        (s.cv.dataset.done
+          ? '<span class="sc-tap sc-done">已 刮 开</span>'
+          : '<span class="sc-tap">点 开 我</span>');
     });
     applyFan(false);
     scAgain.classList.remove("show");
@@ -691,7 +875,7 @@
         s.card.style.zIndex = 60;
         s.card.style.opacity = 1;
         s.card.style.pointerEvents = "auto";
-        s.msg.innerHTML = s.text;
+        s.msg.innerHTML = '<span class="sc-no">NO.<b>' + pad(i + 1) + '</b></span>' + s.text;
         if (s.cv.dataset.done) {
           /* 已刮开的卡：直接给结果，不再盖涂层 */
           s.cv.style.display = "none";
@@ -710,7 +894,8 @@
     });
     scInd.textContent = scCards[i].cv.dataset.done
       ? "第 " + (i + 1) + " / " + SCRATCH_N + " 张 · 这张已经刮开了"
-      : "第 " + (i + 1) + " / " + SCRATCH_N + " 张 · 刮开约 4 成揭晓";
+      : "第 " + (i + 1) + " / " + SCRATCH_N + " 张 · 刮开三成自动揭晓";
+    syncDots(i);
     scAgain.classList.add("show");
   }
 
@@ -778,12 +963,25 @@
   var sw = $("sw"), swtxt = $("swtxt");
   sw.addEventListener("click", function (e) {
     var on = sw.classList.toggle("on");
+    sw.setAttribute("aria-checked", on ? "true" : "false");
     document.body.classList.toggle("hot", on);
     swtxt.textContent = on ? "目前：脸红心跳模式" : "目前：正人君子模式";
     paint(on ? hot : soft);
     if (on) {
-      burst(e.clientX, e.clientY, 46);
+      var cx = e.clientX, cy = e.clientY;
+      if (!cx && !cy) { /* 键盘触发时没有鼠标坐标，用开关自身位置放礼花 */
+        var r = sw.getBoundingClientRect();
+        cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+      }
+      burst(cx, cy, 46);
       toast("这就受不了了？后面还有呢。");
+    }
+  });
+  /* 键盘也能切：Enter / 空格 */
+  sw.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+      e.preventDefault();
+      sw.click();
     }
   });
 
@@ -843,6 +1041,8 @@
     pendingWish = v;
     $("wishRewardText").innerHTML = "这个心愿：<b>" + v + "</b><br>你愿意以什么作为回报？";
     $("wishReward").hidden = false;
+    /* 还没定回报前这条心愿不算"已许下"，先把"心愿单还空着"藏起来，别自相矛盾 */
+    $("wishes").classList.add("pending");
     $("rewardInput").value = "";
     $("rewardInput").focus();
   });
@@ -853,11 +1053,13 @@
     wishes.push({ text: pendingWish, pay: pay, done: false });
     saveWishes(); renderWishes();
     $("wishInput").value = ""; $("wishReward").hidden = true; pendingWish = null;
+    $("wishes").classList.remove("pending");
     burst(innerWidth / 2, innerHeight * 0.55, 40);
     toast("心愿已收下，我会认真兑现。");
   });
   $("rewardCancel").addEventListener("click", function () {
     $("wishReward").hidden = true; pendingWish = null;
+    $("wishes").classList.remove("pending");
     toast("没想好就再想想。");
   });
   $("wishWall").addEventListener("click", function (e) {
@@ -890,7 +1092,15 @@
       noBtn.style.transform = "none";
       return;
     }
-    noBtn.style.transform = "translate(" + (Math.random() - 0.5) * 240 + "px," + (Math.random() - 0.5) * 100 + "px) rotate(" + (Math.random() - 0.5) * 20 + "deg)";
+    /* 先清掉位移量出"原位置"，再算目标点并夹在视口里 ——
+       直接随机 ±120px 会把按钮甩出屏幕，手机上尤其明显（横向滚动条就是这么来的） */
+    noBtn.style.transform = "none";
+    var r = noBtn.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var dx = (Math.random() - 0.5) * 240, dy = (Math.random() - 0.5) * 100;
+    var tL = Math.min(Math.max(r.left + dx, 10), Math.max(10, vw - r.width - 10));
+    var tT = Math.min(Math.max(r.top + dy, 10), Math.max(10, vh - r.height - 10));
+    noBtn.style.transform = "translate(" + (tL - r.left) + "px," + (tT - r.top) + "px) rotate(" + (Math.random() - 0.5) * 16 + "deg)";
   }
   noBtn.addEventListener("mouseenter", runAway);
   noBtn.addEventListener("click", function () { runAway(); toast("这个选项是装饰用的 😏"); });

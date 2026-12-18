@@ -49,10 +49,7 @@ input, textarea { font-family: inherit; }
 }
 
 /* 星尘粒子画布（hero 氛围） */
-#dust {
-  position: fixed; inset: 0; z-index: 1;
-  pointer-events: none; opacity: 0.85;
-}
+#particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.85; }
 
 /* 噪点质感层 */
 .grain {
@@ -84,7 +81,10 @@ input, textarea { font-family: inherit; }
 .topdock {
   position: fixed; top: 18px; right: 18px; z-index: 900;
   display: flex; gap: 10px; align-items: center;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
+/* 封面阶段先不露工具按钮，先让人看信；进门后再浮出来 */
+body.locked .topdock { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 .iconbtn {
   width: 46px; height: 46px; border-radius: 50%;
   border: 1px solid var(--border);
@@ -108,69 +108,127 @@ input, textarea { font-family: inherit; }
 .theme-toggle:hover { box-shadow: 0 0 30px var(--glow-soft); transform: translateY(-2px); }
 .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
-/* ---------- 5. 音乐播放器（右下角） ---------- */
+/* ---------- 5. 音乐播放器（右下角）+ 收起后的迷你胶囊 ---------- */
 #musicPlayer {
-  position: fixed; right: 20px; bottom: 20px; z-index: 800;
-  width: min(340px, calc(100vw - 40px));
-  border-radius: 18px;
-  background: linear-gradient(160deg, var(--surface-2), var(--surface));
-  border: 1px solid var(--border);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 34px var(--glow-soft);
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 860;
+  width: min(352px, calc(100vw - 32px));
   padding: 14px 16px 12px;
-  transition: transform 0.35s, opacity 0.35s;
+  border-radius: 20px;
+  background: linear-gradient(165deg, var(--glass-strong), var(--glass));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg), 0 0 34px var(--glow-soft), inset 0 1px 0 var(--edge);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear;
 }
-#musicPlayer.hidden { opacity: 0; transform: translateY(26px); pointer-events: none; }
+#musicPlayer.hidden {
+  opacity: 0; transform: translateY(18px) scale(0.97);
+  pointer-events: none; visibility: hidden;
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.4, 0, 0.6, 1), visibility 0s linear 0.32s;
+}
+/* 入场门还开着的时候不该看见播放器 */
+body.locked #musicPlayer, body.locked #musicToggle { opacity: 0; visibility: hidden; pointer-events: none; }
 .mp-top { display: flex; align-items: center; gap: 12px; }
-.mp-icon {
-  width: 42px; height: 42px; flex: none; border-radius: 12px;
+.mp-art {
+  width: 44px; height: 44px; flex: none; border-radius: 14px;
   background: linear-gradient(135deg, var(--accent), var(--accent-3));
+  color: var(--ink-on-accent);
   display: flex; align-items: center; justify-content: center;
-  color: #1a0a12;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px var(--glow);
+  cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
 }
-.mp-icon svg { width: 20px; height: 20px; fill: currentColor; }
+.mp-art:hover { transform: scale(1.05) rotate(-4deg); }
+.mp-art svg { width: 20px; height: 20px; fill: currentColor; }
 .mp-info { flex: 1; min-width: 0; }
-.mp-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mp-artist { font-size: 11px; opacity: 0.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-title {
+  font-size: 13.5px; font-weight: 700; letter-spacing: 0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mp-artist { font-size: 11px; opacity: 0.55; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mp-mini {
-  width: 30px; height: 30px; flex: none; border-radius: 50%;
-  border: none; background: rgba(255, 255, 255, 0.08); color: var(--text);
+  width: 28px; height: 28px; flex: none; border-radius: 9px;
+  border: 1px solid var(--border); background: transparent; color: var(--text-dim);
   display: flex; align-items: center; justify-content: center;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
-.mp-mini svg { width: 13px; height: 13px; fill: currentColor; }
-.mp-spectrum {
-  height: 34px; margin: 12px 0 4px; width: 100%;
-  opacity: 0.85;
+.mp-mini:hover { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+.mp-mini svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mp-spectrum { display: block; width: 100%; height: 34px; margin: 12px 0 2px; opacity: 0.9; }
+/* 可点击 / 可拖动的进度条 */
+.mp-progress {
+  position: relative; display: flex; align-items: center;
+  height: 16px; cursor: pointer; touch-action: none; outline: none;
 }
-.mp-controls { display: flex; align-items: center; gap: 10px; }
-.mp-btn {
-  width: 34px; height: 34px; flex: none; border-radius: 50%;
-  border: none; background: rgba(255, 255, 255, 0.07); color: var(--text);
-  display: flex; align-items: center; justify-content: center; transition: background 0.25s;
+.mp-bar {
+  width: 100%; height: 4px; border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14); overflow: hidden;
+  transition: height 0.2s ease;
 }
-.mp-btn:hover { background: var(--surface-2); }
-.mp-btn svg { width: 14px; height: 14px; fill: currentColor; }
-.mp-play {
-  width: 42px; height: 42px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #1a0a12;
-}
-.mp-bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; position: relative; }
+.mp-progress:hover .mp-bar, .mp-progress:focus-visible .mp-bar { height: 6px; }
 .mp-bar i {
-  position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+  display: block; height: 100%; width: 0%; border-radius: 4px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  border-radius: 3px;
+  box-shadow: 0 0 12px var(--glow);
 }
-.mp-time { font-size: 10px; opacity: 0.55; font-variant-numeric: tabular-nums; }
-.mp-note { margin-top: 8px; font-size: 10px; opacity: 0.42; letter-spacing: 0.05em; }
+.mp-controls { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.mp-btn {
+  width: 36px; height: 36px; flex: none; border-radius: 50%;
+  border: none; background: transparent; color: var(--text-dim);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.25s, color 0.25s, transform 0.2s;
+}
+.mp-btn:hover { background: var(--surface-2); color: var(--text); }
+.mp-btn:active { transform: scale(0.94); }
+.mp-btn svg { width: 15px; height: 15px; fill: currentColor; }
+.mp-play {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-3));
+  color: var(--ink-on-accent);
+  box-shadow: 0 6px 20px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.mp-play:hover { background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: var(--ink-on-accent); }
+.mp-play svg { width: 16px; height: 16px; }
+.mp-time { margin-left: auto; font-size: 10.5px; opacity: 0.5; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+
+/* 收起后的迷你胶囊：音符 + 文案 + 跳动均衡器，明确"这里能点开音乐" */
 #musicToggle {
-  position: fixed; right: 20px; bottom: 20px; z-index: 801;
-  width: 50px; height: 50px; border-radius: 50%;
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 861;
+  display: none; align-items: center; gap: 9px;
+  height: 46px; padding: 0 16px 0 13px; border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #1a0a12;
-  display: none; align-items: center; justify-content: center;
-  box-shadow: 0 4px 22px var(--glow);
+  background: linear-gradient(135deg, var(--accent), var(--accent-3));
+  color: var(--ink-on-accent);
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 26px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
-#musicPlayer.hidden + #musicToggle { display: flex; }
-#musicToggle svg { width: 22px; height: 22px; fill: currentColor; }
+#musicPlayer.hidden + #musicToggle { display: inline-flex; animation: pillIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes pillIn { from { opacity: 0; transform: translateY(14px) scale(0.9); } to { opacity: 1; transform: none; } }
+#musicToggle:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 36px var(--glow); }
+#musicToggle::before {
+  content: ""; position: absolute; inset: -5px; border-radius: inherit;
+  border: 1px solid var(--accent); pointer-events: none;
+  animation: pillRing 2.6s ease-out infinite;
+}
+@keyframes pillRing {
+  0% { transform: scale(0.94); opacity: 0.75; }
+  70% { transform: scale(1.1); opacity: 0; }
+  100% { opacity: 0; }
+}
+#musicToggle .pill-note { width: 17px; height: 17px; fill: currentColor; }
+#musicToggle .pill-text { line-height: 1; }
+.pill-eq { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 13px; }
+/* 3px 宽、5~13px 高：2px 宽的柱子在收起态会糊成三个小点，看着像省略号 */
+.pill-eq i { width: 3px; height: 5px; border-radius: 2px; background: currentColor; opacity: 0.6; transition: height 0.25s; }
+.pill-eq i:nth-child(1) { height: 6px; }
+.pill-eq i:nth-child(2) { height: 11px; }
+.pill-eq i:nth-child(3) { height: 8px; }
+#musicToggle.playing .pill-eq i { opacity: 0.95; animation: eq 1s ease-in-out infinite; }
+#musicToggle.playing .pill-eq i:nth-child(2) { animation-delay: 0.18s; }
+#musicToggle.playing .pill-eq i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes eq { 0%, 100% { height: 5px; } 50% { height: 13px; } }
 
 /* ---------- 6. 入场门 ---------- */
 #gate {
@@ -208,6 +266,10 @@ section {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 100px 22px; position: relative;
 }
+@supports (min-height: 100svh) {
+  /* 移动端浏览器地址栏伸缩会让 100vh 跳动，svh 取"最小时"视口，滚动更稳 */
+  section { min-height: 100svh; }
+}
 .reveal {
   opacity: 0; transform: translateY(34px); filter: blur(7px);
   transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -225,13 +287,20 @@ section {
   margin-bottom: 14px; text-align: center; line-height: 1.4;
 }
 .love-days {
-  display: inline-block;
+  display: inline; /* 不用 inline-block：基线会按自身盒子算，数字看着比汉字低半格 */
   font-style: normal; font-size: 1em; letter-spacing: 0.02em;
+  /* 数字也用同一套中西文字体：Cormorant 的字形更小、落点更低，和汉字并排会"掉下去" */
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--accent);
-  text-shadow: 0 0 24px var(--glow);
+  /* 只用光晕呼吸，不用 transform：缩放会让数字看上去"忽上忽下" */
+  text-shadow: 0 0 24px var(--glow), 0 0 60px var(--glow-soft);
+  animation: dayGlow 2.6s ease-in-out infinite;
   white-space: nowrap;
-  margin-top: 6px;
-  animation: beat 1.7s ease-in-out infinite;
+}
+@keyframes dayGlow {
+  0%, 100% { text-shadow: 0 0 18px var(--glow), 0 0 42px var(--glow-soft); }
+  50% { text-shadow: 0 0 30px var(--glow), 0 0 78px var(--glow-soft); }
 }
 .sub { opacity: 0.66; font-size: 14px; line-height: 2; text-align: center; max-width: 640px; }
 
@@ -257,10 +326,9 @@ section {
   text-align: center;
 }
 @keyframes shine { to { background-position: 280% 0; } }
-.name span { display: inline-block; animation: bob 3.6s ease-in-out infinite; }
-.name span:nth-child(2) { animation-delay: 0.15s; }
-.name span:nth-child(3) { animation-delay: 0.3s; }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+/* 名字逐字上浮这件事不能做：子元素一旦有 transform，就会自成一个绘制层，
+   父级 background-clip:text 的渐变盖不到它身上，字会整只消失。这里只保留整体切光。 */
+.name span { display: inline-block; }
 .heroline {
   margin-top: 34px; font-size: clamp(14px, 2.6vw, 19px);
   opacity: 0.82; letter-spacing: 0.08em;
@@ -275,7 +343,10 @@ section {
 .scrolldown {
   position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
   font-size: 10px; letter-spacing: 0.35em; opacity: 0.38;
+  transition: opacity 0.7s ease;
 }
+.scrolldown.hide { opacity: 0; }
+.scrolldown.hide::after { animation: none; opacity: 0; }
 .scrolldown::after {
   content: ""; display: block; width: 1px; height: 40px;
   margin: 10px auto 0;
@@ -284,7 +355,8 @@ section {
 }
 /* 进门后的下滑引导提示 */
 .scroll-cue {
-  position: absolute; bottom: 98px; left: 50%;
+  /* 抬到 190px：下面压着 toast、音乐面板/胶囊，贴太近会叠在一起 */
+  position: absolute; bottom: 190px; left: 50%;
   transform: translate(-50%, 14px);
   display: flex; align-items: center; gap: 12px;
   font-size: 13px; letter-spacing: 0.28em;
@@ -342,6 +414,10 @@ section {
   text-align: center;
 }
 .photo-frame:hover .photo-date { opacity: 1; transform: none; }
+/* 触屏设备没有 hover，日期必须常显，否则永远看不到 */
+@media (hover: none) {
+  .photo-date { opacity: 0.92; transform: none; }
+}
 .photo-hint { margin-top: 16px; font-size: 11px; opacity: 0.42; letter-spacing: 0.2em; }
 
 /* ---------- 10. Lightbox ---------- */
@@ -361,6 +437,8 @@ section {
   transform: scale(0.92); transition: 0.35s;
 }
 #lightbox.show img { transform: scale(1); }
+#lightbox img.switching { opacity: 0; }
+#lightbox img { transition: transform 0.35s, opacity 0.28s; touch-action: pan-y; }
 .lb-date { margin-top: 12px; font-size: 12px; letter-spacing: 0.3em; opacity: 0.6; }
 .lb-btn {
   position: absolute; top: 50%; transform: translateY(-50%);
@@ -384,22 +462,12 @@ section {
 #lbClose svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 
 /* ---------- 11. 纪念日计时器 ---------- */
-.timer { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 560px; margin-top: 34px; }
-.unit {
-  padding: 18px 12px; border-radius: 16px; text-align: center;
-  background: var(--surface); border: 1px solid var(--border);
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.unit b {
-  display: block; font-family: var(--font-display);
-  font-size: clamp(30px, 7vw, 46px); font-weight: 700;
-  color: var(--accent); font-variant-numeric: tabular-nums;
-}
-.unit i { font-style: normal; font-size: 10px; letter-spacing: 0.26em; opacity: 0.5; }
 .moments-grid {
-  margin-top: 22px; display: grid; grid-template-columns: 1fr;
+  margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center;
   gap: 14px; width: 100%; max-width: 760px;
 }
+/* 只有一条纪念日时也居中，别偏在左半边 */
+.moment-card { flex: 1 1 340px; max-width: 430px; }
 .moment-add-btn {
   margin-top: 26px; font-size: 13px; letter-spacing: 0.1em;
   padding: 11px 28px; opacity: 0.72;
@@ -458,7 +526,12 @@ section {
 }
 .front {
   background-image: linear-gradient(155deg, var(--surface-2), var(--surface));
+  /* 单靠 backface-visibility 在部分内核/半透明底上会"透出正面的字"，
+     这里在翻到一半时直接把正反面切成 hidden，双保险 */
+  visibility: visible;
+  transition: visibility 0s linear 0.4s;
 }
+.card.flip .front { visibility: hidden; }
 .front .q { font-size: 34px; opacity: 0.9; margin-bottom: 8px; }
 .front .t {
   font-size: 11px; letter-spacing: 0.24em; opacity: 0.7;
@@ -467,21 +540,31 @@ section {
 .back {
   transform: rotateY(180deg);
   background-image: linear-gradient(155deg, var(--surface-hot), var(--surface-2));
-  font-size: 14px; line-height: 1.9; letter-spacing: 0.02em;
+  font-size: 14.5px; line-height: 1.95; letter-spacing: 0.01em;
   box-shadow: 0 0 44px var(--glow-soft);
   overflow: auto;
+  /* 背面只有一段文字时，flex 的匿名子项会缩成一行最长的宽度，字被挤在中间一窄条；
+     统一交给内层 .back-t 撑满，再靠 text-align 居中 */
+  align-items: stretch;
+  justify-content: center;
+  visibility: hidden;
+  transition: visibility 0s linear 0.4s;
 }
+.back .back-t { width: 100%; font-weight: 600; text-wrap: pretty; }
+.card.flip .back { visibility: visible; }
 body.hot .back { box-shadow: 0 0 44px var(--glow); }
 
 /* ---------- 13. 刮刮乐 · 扇形摊开，点击抽选后刮开 ---------- */
 .sc-stack {
   position: relative; width: min(620px, 94vw);
-  aspect-ratio: 4 / 3.2; margin-top: 34px;
+  /* 16/10 ≈ 真实刮刮卡的比例；4/3 时卡太高，两行字会显得空 */
+  aspect-ratio: 16 / 10; margin-top: 34px;
   touch-action: pan-y; user-select: none;
   overflow: hidden; /* 两侧探出的卡片在容器内裁剪，避免横向滚动 */
 }
 .sc-card {
-  position: absolute; top: 0; left: 50%; width: 76%; height: 100%;
+  /* 上下各留一点空：卡片高度正好顶到容器边时，圆角和投影会被裁成直角 */
+  position: absolute; top: 6px; left: 50%; width: 82%; height: calc(100% - 24px);
   border-radius: 20px; overflow: hidden;
   border: 1px solid var(--border-strong);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 0 44px var(--glow-soft);
@@ -494,38 +577,95 @@ body.hot .back { box-shadow: 0 0 44px var(--glow); }
   position: absolute; inset: 0; width: 100%; height: 100%;
   cursor: pointer; touch-action: none;
 }
+/* 卡片下方的控制区：圆点进度 → 提示语 → "换一张"。
+   三者固定占位，抽卡/换卡时不跳动 */
+.sc-foot {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px; margin-top: 20px;
+}
+.sc-dots { display: flex; align-items: center; gap: 7px; }
+.sc-dots i {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--text-dim); opacity: 0.3;
+  transition: 0.35s;
+}
+.sc-dots i.on { width: 22px; border-radius: 999px; background: var(--accent); opacity: 1; box-shadow: 0 0 12px var(--glow); }
+.sc-dots i.done { background: var(--accent-3); opacity: 0.8; }
 .sc-again {
-  display: inline-block; margin-top: 18px;
-  padding: 9px 24px; border-radius: 999px;
+  padding: 9px 26px; border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: linear-gradient(120deg, var(--accent), var(--accent-3));
-  color: #1a0a12; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+  color: var(--ink-on-accent); font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
   cursor: pointer;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.4s;
+  visibility: hidden; /* 占位但不显示，避免抽卡时下方文字整体位移 */
+  transition: opacity 0.35s, transform 0.35s;
+  opacity: 0; transform: translateY(-4px);
 }
-.sc-again.show { opacity: 1; pointer-events: auto; }
+.sc-again.show { visibility: visible; opacity: 1; transform: none; }
+.sc-again:hover { filter: brightness(1.08); }
 .sc-indicator {
-  margin-top: 18px; font-family: var(--font-display);
-  font-size: 15px; letter-spacing: 0.24em; color: var(--accent); opacity: 0.88;
+  font-family: var(--font-display);
+  font-size: 15px; letter-spacing: 0.22em; color: var(--accent); opacity: 0.88;
   text-align: center;
 }
+/* 卡面：深色底 + 亮字；刮开前盖的是亮色涂层，揭晓时形成反差 */
 .scratch-msg {
   position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 22px;
-  font-size: clamp(15px, 3vw, 21px); line-height: 1.95; font-weight: 700;
-  /* 不透明渐变卡面：不能再用 background-clip:text（背景会被裁剪到文字形状，
-     卡面其余区域透明，刮开涂层后下层编号卡会透出来） */
-  color: var(--ink-on-accent);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
-  background: linear-gradient(150deg, var(--accent-deep), var(--accent) 50%, var(--accent-3));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 26px;
+  font-size: clamp(16px, 3vw, 21px); line-height: 1.9; font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-2);
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--surface-2), transparent 72%),
+    linear-gradient(160deg, var(--panel-2), var(--panel));
 }
-.sc-done {
-  display: inline-block; margin-top: 6px;
-  font-size: 0.62em; letter-spacing: 0.3em; opacity: 0.62; font-weight: 400;
+/* 一道慢慢扫过的光：让"这卡能刮/能点"变得一眼可见 */
+.scratch-msg::after {
+  content: ""; position: absolute; top: -30%; left: -45%;
+  width: 38%; height: 160%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  transform: rotate(16deg);
+  animation: scShine 5.2s ease-in-out infinite;
 }
-.hint { margin-top: 14px; font-size: 11px; letter-spacing: 0.26em; opacity: 0.42; }
+@keyframes scShine {
+  0%, 12% { left: -45%; }
+  62%, 100% { left: 118%; }
+}
+/* 虚线内框，像一张真的刮刮卡 */
+.scratch-msg::before {
+  content: ""; position: absolute; inset: 15px; border-radius: 13px;
+  border: 1px dashed var(--border-strong); opacity: 0.5; pointer-events: none;
+}
+.scratch-msg .sc-idx {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 8vw, 62px); font-weight: 700;
+  line-height: 1; letter-spacing: 0.04em;
+  color: var(--accent); opacity: 0.9;
+  text-shadow: 0 0 26px var(--glow);
+}
+/* 编号上方的英文小标，撑住留白 */
+.scratch-msg .sc-idx::before {
+  content: "SCRATCH"; display: block;
+  font-family: var(--font-body); font-size: 9.5px; font-weight: 400;
+  letter-spacing: 0.46em; text-indent: 0.46em;
+  color: var(--text-dim); opacity: 0.8;
+  margin-bottom: 12px; text-shadow: none;
+}
+.scratch-msg .sc-tap {
+  margin-top: 16px; font-size: 11px; font-weight: 400;
+  letter-spacing: 0.34em; color: var(--text-dim);
+}
+.scratch-msg .sc-tap.sc-done { color: var(--accent-3); opacity: 0.75; }
+/* 抽出后卡面左上角的编号：让大片留白看起来是"排版"而不是"空了" */
+.scratch-msg .sc-no {
+  position: absolute; top: 18px; left: 22px;
+  font-family: var(--font-display);
+  font-size: 11.5px; letter-spacing: 0.34em;
+  color: var(--accent); opacity: 0.62;
+}
+.scratch-msg .sc-no b { opacity: 1; font-weight: 700; }
+.hint { margin-top: 14px; font-size: 11px; letter-spacing: 0.26em; opacity: 0.42; text-align: center; max-width: 88vw; line-height: 1.9; }
 
 /* ---------- 14. 双模式（正人君子 / 脸红心跳） ---------- */
 .switchbar {
@@ -545,6 +685,7 @@ body.hot .back { box-shadow: 0 0 44px var(--glow); }
 }
 .switch.on { background: linear-gradient(90deg, var(--accent), var(--accent-3)); box-shadow: 0 0 28px var(--glow); }
 .switch.on::after { left: 31px; }
+.switch:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
 .switchbar span { font-size: 12px; letter-spacing: 0.16em; opacity: 0.8; }
 .hotbox {
   margin-top: 28px; max-width: 760px; width: 100%;
@@ -563,7 +704,7 @@ body.hot .line b { color: var(--accent-2); }
 
 /* ---------- 15. 抽签机 ---------- */
 .slot {
-  margin-top: 30px; width: min(680px, 94vw); min-height: 150px;
+  margin-top: 30px; width: min(600px, 94vw); min-height: 150px;
   border-radius: 20px;
   background: linear-gradient(150deg, var(--surface-2), var(--surface));
   border: 1px solid var(--border);
@@ -590,6 +731,8 @@ body.hot .line b { color: var(--accent-2); }
   margin-top: 32px; width: min(680px, 94vw);
   display: flex; flex-direction: column; gap: 12px;
 }
+/* 提交按钮不该撑满整行，收成一颗居中的胶囊 */
+.wish-form .btn { align-self: center; width: min(280px, 100%); margin-top: 4px; }
 #wishInput {
   width: 100%; min-height: 96px; padding: 16px 18px;
   border-radius: 16px; border: 1px solid var(--border);
@@ -628,6 +771,8 @@ body.hot .line b { color: var(--accent-2); }
   margin-top: 30px; text-align: center; font-size: 13px;
   opacity: 0.45; letter-spacing: 0.1em; line-height: 2;
 }
+/* 正在填"回报"这一步时，列表还是空的，这句提示会跟上面的表单打架 */
+#wishes.pending .wish-empty { display: none; }
 .wish-card {
   position: relative; padding: 20px 22px; border-radius: 18px;
   background: var(--surface); border: 1px solid var(--border);
@@ -679,6 +824,8 @@ body.hot .line b { color: var(--accent-2); }
   padding: 20px;
 }
 .modal[hidden] { display: none; }
+/* 弹窗打开时锁住背景滚动 */
+body.modal-open { overflow: hidden; }
 .modal-box {
   width: min(380px, 94vw);
   padding: 28px 24px 24px; border-radius: 18px;
@@ -699,15 +846,19 @@ body.hot .line b { color: var(--accent-2); }
 }
 .modal-box input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 20px var(--glow-soft); }
 .modal-actions { display: flex; gap: 10px; }
-.modal-actions .btn { margin: 0; flex: 1; }
+/* flex:1 的默认 basis 是 auto，两颗字宽不同就会一宽一窄；归零让它们等宽 */
+.modal-actions .btn { margin: 0; flex: 1 1 0; min-width: 0; padding-left: 12px; padding-right: 12px; }
 
 /* ---------- 17. 终章 ---------- */
 #final { gap: 8px; }
 .bigheart {
-  font-size: clamp(64px, 14vw, 130px);
+  /* 换成内联 SVG：系统 emoji 的 ❤️ 在大字号下带一圈粗糙黑边，和整站质感不搭 */
+  width: clamp(64px, 14vw, 130px);
+  aspect-ratio: 32 / 29;
   animation: beat 1.15s ease-in-out infinite;
   filter: drop-shadow(0 0 46px var(--glow));
 }
+.bigheart svg { display: block; width: 100%; height: 100%; }
 @keyframes beat {
   0%, 100% { transform: scale(1); }
   14% { transform: scale(1.16); }
@@ -731,7 +882,8 @@ footer {
   position: relative; z-index: 3;
 }
 #toast {
-  position: fixed; left: 50%; bottom: 40px; transform: translate(-50%, 26px);
+  position: fixed; left: 50%; bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 26px);
   z-index: 1100; padding: 13px 26px; border-radius: 999px;
   background: var(--bg-2); border: 1px solid var(--border-strong);
   font-size: 13px; letter-spacing: 0.06em;
@@ -740,18 +892,58 @@ footer {
   max-width: 86vw; text-align: center;
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* 窄屏时提示条上移，别压住右下角的音乐胶囊 */
+@media (max-width: 1023px) {
+  #toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
 
 /* ---------- 19. 响应式：桌面扩展 ---------- */
 @media (min-width: 768px) {
   .photos-wall { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .timer { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .moments-grid { grid-template-columns: repeat(2, 1fr); }
   .deck { grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .hotbox { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .wish-wall { grid-template-columns: repeat(2, 1fr); }
   #lbPrev { left: 24px; }
   #lbNext { right: 24px; }
-  .unit { padding: 22px 14px; }
+}
+
+/* ---------- 19.5 小屏专项适配 ---------- */
+@media (max-width: 640px) {
+  section { padding: 84px 18px; }
+  .topdock { top: 14px; right: 14px; gap: 8px; }
+  .iconbtn { width: 40px; height: 40px; }
+  .iconbtn svg { width: 18px; height: 18px; }
+  .theme-toggle { height: 40px; padding: 0 13px 0 11px; }
+  .theme-toggle span { display: none; }            /* 小屏只留图标，顶栏不抢地方 */
+  .theme-toggle svg { width: 17px; height: 17px; }
+  /* 手机端播放器贴底铺满，比 352px 的浮窗更好点 */
+  #musicPlayer {
+    right: 14px; left: 14px; width: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  #musicToggle {
+    right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    height: 42px; padding: 0 15px 0 12px; font-size: 12px;
+  }
+  .sc-stack { width: min(560px, 92vw); }
+  .card { height: 168px; }
+  .sc-indicator { font-size: 13px; letter-spacing: 0.16em; }
+  /* 小屏上 .hint 缩得太细会看不清，收字距、加一点亮度 */
+  .hint { font-size: 11.5px; letter-spacing: 0.14em; opacity: 0.6; }
+  /* 手机上提示条要抬到 toast（86px）和胶囊之上，否则会和它们叠在一起 */
+  .scroll-cue { font-size: 11px; letter-spacing: 0.14em; gap: 7px; bottom: 200px; }
+  .sc-foot { gap: 10px; margin-top: 16px; }
+  .sc-again { padding: 8px 22px; }
+}
+@media (max-width: 430px) {
+  /* 太窄了，"后面还有更多彩蛋"会把提示条撑出边界，只留动作提示 */
+  .scroll-cue span:last-child { display: none; }
+}
+/* 移动端减少大范围模糊与混合模式，滚动更顺 */
+@media (max-width: 767px) {
+  .blob { filter: blur(64px); }
+  #musicPlayer { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .gate-badge { letter-spacing: 0.3em; }
 }
 
 /* ---------- 20. 无障碍：减少动态 ---------- */
