@@ -1,0 +1,9 @@
+# 自检截图与临时脚本，不进仓库、不参与部署
+_shots/
+# 原版备份，只留本地
+_backup/
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
+desktop.ini

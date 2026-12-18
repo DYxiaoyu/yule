@@ -1,0 +1,130 @@
+/* ============================================================
+   themes.css · 双主题 Token 体系
+   ------------------------------------------------------------
+   · 默认主题：玫瑰梦境（粉色浪漫）—— :root 与 body[data-theme="rose"]
+   · 第二主题：深色奢华金（电影感）—— body[data-theme="gold"]
+   · 切换逻辑见 js/themes.js，按钮在页面右上角
+   ============================================================ */
+
+/* ---------- 主题一 · 玫瑰梦境（默认，粉色浪漫） ---------- */
+:root,
+[data-theme="rose"] {
+  --bg: #15051f;
+  --bg-2: #1d0729;
+  --bg-3: #290c3a;
+
+  --text: #fff3f8;
+  --text-dim: rgba(255, 243, 248, 0.62);
+  --text-faint: rgba(255, 243, 248, 0.38);
+
+  --accent: #ff5f9e;
+  --accent-2: #ffd1e3;
+  --accent-3: #e040fb;
+  --accent-deep: #ff1a6e;
+
+  --surface: rgba(255, 26, 110, 0.055);
+  --surface-2: rgba(255, 26, 110, 0.1);
+  --surface-hot: rgba(255, 10, 74, 0.12);
+  --border: rgba(255, 26, 110, 0.22);
+  --border-strong: rgba(255, 26, 110, 0.55);
+
+  --glow: rgba(255, 26, 110, 0.35);
+  --glow-soft: rgba(255, 26, 110, 0.14);
+
+  /* 强调底色上的文字色（刮刮卡卡面、主按钮等） */
+  --ink-on-accent: #2a0517;
+
+  /* 不透明卡面底色：翻牌卡背面必须完全不透，否则会透出正面的字 */
+  --panel: #1b0726;
+
+  --grad-name: linear-gradient(
+    105deg, #fff 0%, #ffd1e3 22%, #ff5f9e 45%, #e040fb 68%, #ffd1e3 85%, #fff 100%
+  );
+  --grad-btn: linear-gradient(120deg, #ff1a6e, #e040fb 50%, #ff5f9e);
+  --grad-line: linear-gradient(90deg, #ff5f9e, #e040fb, #ffd740);
+
+  --aurora-a: rgba(255, 26, 110, 0.16);
+  --aurora-b: rgba(224, 64, 251, 0.14);
+  --aurora-c: rgba(255, 95, 158, 0.12);
+
+  --heart-hue: 335;
+  --heart-sat: 88%;
+
+  --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+/* ---------- 主题二 · 深色奢华金（电影感） ---------- */
+[data-theme="gold"] {
+  /* 底色 */
+  --bg: #0a0710;
+  --bg-2: #120b18;
+  --bg-3: #1a1122;
+
+  /* 文字 */
+  --text: #f5efe0;
+  --text-dim: rgba(245, 239, 224, 0.62);
+  --text-faint: rgba(245, 239, 224, 0.38);
+
+  /* 金系强调 */
+  --accent: #d4af37;
+  --accent-2: #e9d8a6;
+  --accent-3: #c99b6b;
+  --accent-deep: #8a6d1f;
+
+  /* 表面与描边 */
+  --surface: rgba(212, 175, 55, 0.055);
+  --surface-2: rgba(212, 175, 55, 0.1);
+  --surface-hot: rgba(201, 155, 107, 0.12);
+  --border: rgba(212, 175, 55, 0.22);
+  --border-strong: rgba(212, 175, 55, 0.55);
+
+  /* 光晕 */
+  --glow: rgba(212, 175, 55, 0.35);
+  --glow-soft: rgba(212, 175, 55, 0.14);
+
+  /* 强调底色上的文字色（刮刮卡卡面、主按钮等） */
+  --ink-on-accent: #21160a;
+
+  /* 不透明卡面底色：翻牌卡背面必须完全不透，否则会透出正面的字 */
+  --panel: #100a16;
+
+  /* 渐变 */
+  --grad-name: linear-gradient(
+    105deg, #f8efd4 0%, #e9d8a6 20%, #d4af37 42%, #8a6d1f 62%, #e9d8a6 82%, #f8efd4 100%
+  );
+  --grad-btn: linear-gradient(120deg, #d4af37, #c99b6b 45%, #e9d8a6);
+  --grad-line: linear-gradient(90deg, #d4af37, #e9d8a6, #c99b6b);
+
+  /* 背景光斑（电影感暗场 + 金辉） */
+  --aurora-a: rgba(212, 175, 55, 0.16);
+  --aurora-b: rgba(138, 109, 31, 0.14);
+  --aurora-c: rgba(201, 155, 107, 0.12);
+
+  /* 粒子色相（金色系，供 canvas 读取） */
+  --heart-hue: 46;
+  --heart-sat: 72%;
+
+  /* 字体 */
+  --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+/* 主题切换的过渡遮罩层 */
+.theme-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.theme-shade.on {
+  opacity: 1;
+}
+.theme-shade.gold {
+  background: radial-gradient(ellipse at center, #1a1122 0%, #0a0710 75%);
+}
+.theme-shade.rose {
+  background: radial-gradient(ellipse at center, #290c3a 0%, #15051f 75%);
+}
