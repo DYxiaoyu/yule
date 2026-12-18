@@ -1,0 +1,387 @@
+{
+  "src": "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\index.html",
+  "url": "file:///C:/Users/Administrator/Doubao/chats/2026-10-28/new-chat/yule/index.html",
+  "outdir": "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\_shots",
+  "include": [
+    "lint",
+    "screenshots",
+    "structure"
+  ],
+  "shots": {
+    "desktop": {
+      "revealed": 8,
+      "eval": {
+        "executed": true,
+        "result": {
+          "fanMsg2": "第 3 张<br>点我抽它",
+          "pickedMsg2": "说好只看一眼。<br>可你身上的香味犯规，<br>我决定把你按在墙上慢慢审问。",
+          "done": "1",
+          "afterScratchMsg2": "说好只看一眼。<br>可你身上的香味犯规，<br>我决定把你按在墙上慢慢审问。",
+          "fanMsg2b": "说好只看一眼。<br>可你身上的香味犯规，<br>我决定把你按在墙上慢慢审问。",
+          "fanMsg0": "第 1 张<br>点我抽它",
+          "pickedMsg2b": "说好只看一眼。<br>可你身上的香味犯规，<br>我决定把你按在墙上慢慢审问。",
+          "cvDisplay": "none"
+        }
+      },
+      "slices": [
+        "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\_shots\\index_desktop_p1of3.jpg",
+        "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\_shots\\index_desktop_p2of3.jpg",
+        "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\_shots\\index_desktop_p3of3.jpg"
+      ],
+      "sliceHint": "按顺序 Read slices 里的各分片。",
+      "truncated": false,
+      "structure": {
+        "title": "致刘雅雯 · 一封不太正经的情书",
+        "firstH1": "刘雅雯，这页有点烫你确定要点开吗？",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "fullpage": {
+          "w": 1440,
+          "h": 10146
+        },
+        "counts": {
+          "section": 9,
+          "h1": 1,
+          "h2": 8,
+          "img": 13,
+          "canvas": 8,
+          "svg": 13,
+          "links": 0,
+          "buttons": 22
+        }
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "horizontalOverflow": [],
+      "resourceErrors": [],
+      "emojiUsageWarning": [
+        {
+          "tag": "div",
+          "chars": "🌙",
+          "contextText": "🌙"
+        },
+        {
+          "tag": "div",
+          "chars": "👀",
+          "contextText": "👀"
+        },
+        {
+          "tag": "div",
+          "chars": "🔥",
+          "contextText": "🔥"
+        },
+        {
+          "tag": "div",
+          "chars": "🍷",
+          "contextText": "🍷"
+        },
+        {
+          "tag": "div",
+          "chars": "🫦",
+          "contextText": "🫦"
+        },
+        {
+          "tag": "div",
+          "chars": "💍",
+          "contextText": "💍"
+        },
+        {
+          "tag": "div",
+          "chars": "🚿",
+          "contextText": "🚿"
+        },
+        {
+          "tag": "div",
+          "chars": "👔",
+          "contextText": "👔"
+        },
+        {
+          "tag": "div",
+          "chars": "🎧",
+          "contextText": "🎧"
+        },
+        {
+          "tag": "div",
+          "chars": "🎬",
+          "contextText": "🎬"
+        },
+        {
+          "tag": "div",
+          "chars": "❄",
+          "contextText": "❄️"
+        },
+        {
+          "tag": "div",
+          "chars": "👔",
+          "contextText": "👔"
+        },
+        {
+          "tag": "div",
+          "chars": "💪",
+          "contextText": "💪"
+        },
+        {
+          "tag": "div",
+          "chars": "💧",
+          "contextText": "💧"
+        },
+        {
+          "tag": "div",
+          "chars": "🌧",
+          "contextText": "🌧️"
+        }
+      ],
+      "emojiUsageHint": "warning · 含义：页面正文里检出 emoji 字符（U+1F300–U+1FAFF 或 U+2600–U+27BF 平面）。SKILL.md 视觉设计段明确禁用 emoji——不作图标、不作装饰、不放进数据。 | 修法：换成内联 SVG 图标（<svg viewBox=\"0 0 24 24\">）建立风格连贯的图标语言。 | 豁免：(1) **用户品牌资产明确包含 emoji**（罕见，但如即时通讯、社交媒体主题的产物合理）；(2) 主题本身就是关于 emoji 的（emoji 历史 / 表情包研究 / Unicode 演进）；(3) 引用某条真实文本原文（如推文截图的文字版），emoji 是内容而非装饰——保留原文可接受，但仍应权衡；(4) 装饰性 dingbat（如 U+2713 勾选符 ✓、U+2192 箭头 →、U+2605 星 ★）落入 U+2600–U+27BF 平面被误报的，如确认是符号非 emoji 可忽略。"
+    }
+  },
+  "engine": "playwright",
+  "chromiumExec": "(playwright default)",
+  "elapsedSec": 14.71,
+  "schemaVersion": 2,
+  "status": "warning",
+  "engineInfo": {
+    "name": "playwright",
+    "degraded": false,
+    "degradedReasons": []
+  },
+  "input": {
+    "original": "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\index.html",
+    "resolvedPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\index.html",
+    "baseUrl": "file:///C:/Users/Administrator/Doubao/chats/2026-10-28/new-chat/yule/index.html",
+    "protocol": "file",
+    "cwd": "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat",
+    "mediaMode": {
+      "reducedMotion": true
+    }
+  },
+  "artifacts": {
+    "screenshots": [
+      {
+        "viewport": "desktop",
+        "tiles": [
+          "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\_shots\\index_desktop_p1of3.jpg",
+          "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\_shots\\index_desktop_p2of3.jpg",
+          "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\_shots\\index_desktop_p3of3.jpg"
+        ],
+        "visualCoverage": {
+          "complete": true,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "summary": {
+    "blocker": 0,
+    "error": 0,
+    "warning": 15,
+    "info": 0
+  },
+  "findings": [
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "🌙",
+        "contextText": "🌙"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|0"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "👀",
+        "contextText": "👀"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|1"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "🔥",
+        "contextText": "🔥"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|2"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "🍷",
+        "contextText": "🍷"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|3"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "🫦",
+        "contextText": "🫦"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|4"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "💍",
+        "contextText": "💍"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|5"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "🚿",
+        "contextText": "🚿"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|6"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "👔",
+        "contextText": "👔"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|7"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "🎧",
+        "contextText": "🎧"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|8"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "🎬",
+        "contextText": "🎬"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|9"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "❄",
+        "contextText": "❄️"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|10"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "👔",
+        "contextText": "👔"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|11"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "💪",
+        "contextText": "💪"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|12"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "💧",
+        "contextText": "💧"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|13"
+    },
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "kind": "typography",
+      "viewport": "desktop",
+      "selector": "div",
+      "evidence": {
+        "tag": "div",
+        "chars": "🌧",
+        "contextText": "🌧️"
+      },
+      "dedupeKey": "emojiUsageWarning|desktop|div|14"
+    }
+  ],
+  "prioritizedActions": [
+    {
+      "ruleId": "emojiUsageWarning",
+      "severity": "warning",
+      "viewport": "desktop",
+      "selector": "div"
+    }
+  ],
+  "reportPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-10-28\\new-chat\\yule\\_shots\\report.json"
+}
