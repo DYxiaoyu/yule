@@ -224,7 +224,7 @@
        正好糊在名字和打字机上，看起来像一团脏雾 */
     burst(e && e.clientX ? e.clientX : innerWidth / 2, innerHeight * 0.42, 24, innerWidth * 0.5);
     setTimeout(startType, 700);
-    toast("欢迎回家。接下来的内容，只属于你们。");
+    toast("欢迎回家。接下来的内容，只属于我们。");
     /* 下滑引导：等欢迎语先说完再出现，两个居中的提示不同时抢镜 */
     var cue = $("scrollCue"), hint = $("scrollHint");
     if (hint) hint.classList.add("hide");
