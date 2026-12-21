@@ -76,6 +76,10 @@ input, textarea { font-family: inherit; }
 #cur { width: 12px; height: 12px; background: var(--accent); box-shadow: 0 0 16px 5px var(--glow); }
 #curRing { width: 40px; height: 40px; border: 1.5px solid rgba(255, 255, 255, 0.4); z-index: 9998; transition: width 0.18s, height 0.18s, border-color 0.3s; }
 #curRing.hot { width: 60px; height: 60px; border-color: var(--accent); }
+/* 触屏设备没有指针，两个光标元素会僵在左上角变成一颗发光的残点 */
+@media (hover: none) {
+  #cur, #curRing { display: none; }
+}
 
 /* ---------- 4. 右上角：主题切换 + 静音 ---------- */
 .topdock {
